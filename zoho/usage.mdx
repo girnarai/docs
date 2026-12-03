@@ -1,0 +1,45 @@
+---
+title: "Zoho CRM: calling leads and use cases"
+description: "Send a lead to calling from Zoho CRM, read the result on the record, and the integrated use cases."
+---
+
+## Send a lead to calling
+
+Open the Lead, set **VOX Status = Requested**, save. Nothing else is needed — the workflow rule sends the
+record to Uservox, which places the call.
+
+`VOX Status` then moves Queued -> Calling -> Completed (or Failed / Skipped). You can edit the lead while it
+is queued; only clearing the trigger cancels it.
+
+## What comes back
+
+On the same record: `VOX Disposition`, `VOX Last Called At`, `VOX Attempts`, `VOX Summary`, a
+`VOX Recording` link, and a **Call** activity per connected attempt.
+
+| Status | Meaning |
+|---|---|
+| Requested | Waiting to be sent |
+| Queued / Calling | In progress |
+| Completed | Called; read `VOX Disposition` for the outcome |
+| Failed | Attempted, call could not be placed |
+| Skipped | Cancelled, or rejected by validation or DND |
+
+## Use cases
+
+1. **Call a lead from the CRM** — one picklist value, no export, no second tab.
+2. **Route by the lead's own fields** — source, owner, campaign or any mapped field picks the project and
+   process that handles it.
+3. **Write results back to the record** — disposition, summary, attempts, last-called time, recording link.
+4. **Log the Call activity** (and optionally a Note) on the lead.
+5. **Request another attempt** — set the lead back to Requested; no duplicate lead is created.
+6. **Stop calling** — clearing the trigger, DNC, or converting/merging/deleting the record cancels queued
+   work and records a skip.
+7. **Recover missed records** — a sweep re-queues leads still marked Requested; it never edits records.
+
+## Common questions
+
+- **Call the same lead twice?** Set it back to Requested; attempts accumulate on the record.
+- **Why was my lead skipped?** Wrong trigger value, number rejected (pattern, country code, DND), or the
+  record was converted or deleted.
+- **No-answer calls in the CRM?** Zoho requires non-zero duration for a Call, so no-answer attempts are
+  counted in `VOX Attempts` only.

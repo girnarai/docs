@@ -1,0 +1,39 @@
+---
+title: "Zoho CRM: troubleshooting"
+description: "Fix the common failures: re-authorization, credit pauses, leads that never arrive, fields that stay empty."
+---
+
+## Quick triage
+
+| Symptom | Usual cause | Fix |
+|---|---|---|
+| Card shows `needs_reauth` | Refresh token revoked or expired | Reconnect on the card |
+| Card shows `credit_paused` | Daily Zoho API credit cap | Wait for reset; resumes on the next success |
+| No leads ever arrive | Rule missing, inactive, or trigger value differs | Check the rule condition is `VOX Status = Requested` |
+| Leads stop after a Zoho-side credential change | Webhook secret rotated | Re-provision, or paste the new secret into the webhook header |
+| One lead missing, others work | Created before the rule existed, or number rejected | Set it to Requested again; check the number |
+| Fields empty after a call | Write-back off in sync settings, or the call never connected | Check `writeFields`; check the conversation exists |
+| Duplicate Call activities | Retry after a partial write-back | Report it — the ledger should resume, not duplicate |
+| Connect fails | Redirect URI mismatch, or a non-admin user | Match the redirect URI on the Zoho client; use a CRM admin |
+
+## Leads that never arrive — check in order
+
+1. **Rule active?** Setup -> Automation -> Workflow Rules. An inactive rule never fires.
+2. **Trigger matches?** The condition is on the trigger field only, and `repeat` must be on for a lead that
+   can be re-requested.
+3. **Webhook URL and secret** — the URL must be the one the card shows; the header secret must match.
+4. **Daily webhook cap** — Zoho caps webhook calls per org per day (Professional roughly 100/user/day). Over
+   the cap Zoho drops silently and notifies only the org admin.
+5. **Record age** — leads created before the rule existed are not retro-called; the sweep picks up only
+   leads still marked Requested.
+
+## Queued but never called
+
+- Number rejected: repeated or sequential pattern, DND, or a country code other than +91.
+- No process bound to the binding — the event is skipped.
+- Lead marked `validated: FAILED` (DND or duplicate) and skipped before queueing.
+
+## What to send support
+
+Project title, Zoho record id, the lead's `VOX Status`, and the timestamp — enough to find that record's
+sync ledger row directly.

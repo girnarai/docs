@@ -1,0 +1,68 @@
+---
+title: "Zoho CRM: setup and authorization"
+description: "Authorize Uservox against a Zoho CRM organisation, provision the VOX fields and workflow rule, and prove the first call."
+---
+
+## What the integration does
+
+A workflow rule on **Leads** fires when `VOX Status = Requested`. Zoho calls Uservox with the record id;
+Uservox reads the record, places the call, and writes the outcome back to the same lead. The lead stays in
+Zoho — nothing is exported as a list.
+
+## What it adds to your org
+
+| Field | API name | Type |
+|---|---|---|
+| VOX Status | `VOX_Status` | Picklist: Requested, Queued, Calling, Completed, Failed, Skipped |
+| VOX Disposition | `VOX_Disposition` | Text |
+| VOX Last Called At | `VOX_Last_Called_At` | Date/Time |
+| VOX Attempts | `VOX_Attempts` | Number |
+| VOX Summary | `VOX_Summary` | Multi-line text |
+| VOX Recording | `VOX_Recording` | URL |
+
+Plus one workflow rule and one webhook on Leads.
+
+## 1. Connect
+
+1. In Uservox open the project, then **Integrations -> Zoho CRM -> Connect**.
+2. Pick your Zoho data centre and continue to Zoho's consent screen. Sign in as a CRM administrator.
+3. Accept. You return to Uservox with the organisation name and data centre on the card.
+
+The refresh token is sealed server-side (AES-256-GCM) and is never returned by the API.
+
+## 2. Provision
+
+Choose one:
+
+- **API mode** — press *Create fields, webhook and workflow rule*. The connected user needs
+  `ZohoCRM.settings.workflow_rules` and `automation_actions` permission.
+- **Manual mode** — the card prints the field list, rule condition and webhook URL to paste into
+  Setup -> Automation by hand. Use this when the connected user cannot create automation (a 403
+  `NO_PERMISSION` on `settings/automation/webhooks` is the usual reason).
+
+## 3. Bind a project and process
+
+On the same card, bind the Zoho organisation to one Uservox **project** and **process**. Every delivered
+lead is called by that process. Without a binding the event is skipped, not called.
+
+## 4. Prove it
+
+1. Create a Lead in Zoho with a reachable mobile number and set `VOX Status = Requested`.
+2. Save. The rule fires, the lead appears in the Uservox project, and the call is queued.
+3. After the call, reload the lead: the six VOX fields are filled and a **Call** activity is on the record.
+
+If nothing arrives, see [troubleshooting](/zoho/troubleshooting).
+
+## Day two
+
+- **Reconnect** — the card shows `needs_reauth` when the refresh token is dead; press *Reconnect*.
+- **Credits** — every Zoho API call costs a credit; the card shows headroom and pauses the tenant at the
+  daily cap, resuming on the next successful call.
+- **Disconnect** — removes the rule and webhook it created, then deletes the stored tokens. Automation
+  created by hand in manual mode must be deleted by hand.
+
+## Limits
+
+- Leads is the only supported module.
+- Outbound calling is limited to Indian numbers (+91) today.
+- Repeated, sequential and DND numbers are rejected before dialling.

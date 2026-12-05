@@ -50,7 +50,6 @@
               "essentials/leads",
               "essentials/process-tests",
               "essentials/whatsapp-events",
-              "essentials/call-quality-analysis",
               "essentials/pulse-usage"
             ]
           },
@@ -221,5 +220,11 @@
       "github": "https://github.com/mintlify",
       "linkedin": "https://linkedin.com/company/mintlify"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/essentials/call-quality-analysis",
+      "destination": "/essentials/human-call-quality-analysis"
+    }
+  ]
 }

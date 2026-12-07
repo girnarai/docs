@@ -124,6 +124,14 @@
             ]
           },
           {
+            "group": "Zoho CRM",
+            "pages": [
+              "zoho/setup",
+              "zoho/usage",
+              "zoho/troubleshooting"
+            ]
+          },
+          {
             "group": "Conversations",
             "pages": [
               "conversations/overview",

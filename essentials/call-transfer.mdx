@@ -27,6 +27,16 @@ Each agent in your transfer pool has:
 - **Attributes** (Optional): Custom key-value pairs for additional metadata
 - **Action** (Optional): A webhook or action to execute when transferring to this agent
 
+## Warm and Cold Transfer
+
+| | Warm transfer | Cold transfer |
+| :--- | :--- | :--- |
+| **How it works** | Transfers the ongoing call live | Works like a new call connecting the customer and your team member |
+| **Number requirements** | The number must be on the same telephony provider as the call | Any number |
+
+- **No answer:** if your team member doesn't pick up, the call drops. Uservox doesn't try another number, and the voice agent doesn't come back on the line.
+- **Lead details:** your team member doesn't hear or see a lead summary. On some telephony providers, you can send lead details to your own system just before the transfer. See [Agent Actions](#agent-actions-webhooks).
+
 ## Transfer Strategies
 
 ### 1. First Match

@@ -4,6 +4,10 @@ api: "POST https://api.uservox.ai/api/v1/analytics/customer/stats"
 description: "Retrieve Uservox call activity analytics for a time range through the API, with optional timezone offset for unique-lead day buckets."
 ---
 
+<Note>
+These stats cover calls only and are near real time. WhatsApp conversations aren't included.
+</Note>
+
 ## Body Parameters
 
 <ParamField body="start" type="number" required>

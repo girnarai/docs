@@ -103,6 +103,7 @@
             "pages": [
               "essentials/pulses",
               "settings/add-user",
+              "settings/data-retention",
               "essentials/credit-system-guide",
               "essentials/how-to-add-a-google-sheet-for-the-realtime-lead-update",
               "essentials/setup-incoming",
@@ -149,7 +150,8 @@
               "whatsapp/create-template",
               "whatsapp/import-templates",
               "whatsapp/send-test-template",
-              "whatsapp/settings-and-messages"
+              "whatsapp/settings-and-messages",
+              "whatsapp/whatsapp-agent"
             ]
           }
         ]

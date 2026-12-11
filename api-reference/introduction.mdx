@@ -97,6 +97,7 @@ To get your Process ID, navigate to the [Processes](https://app.uservox.ai/proce
 |------|-------------|
 | `200` | Success |
 | `400` | Bad Request - Invalid parameters or validation error |
+| `401` | Unauthorized - Missing or invalid API token |
 | `403` | Forbidden - Authentication or authorization error |
 | `404` | Not Found - Resource doesn't exist |
 | `429` | Too Many Requests - Rate limit exceeded |
@@ -105,7 +106,7 @@ To get your Process ID, navigate to the [Processes](https://app.uservox.ai/proce
 ## Data Validation
 
 - Phone numbers are validated for patterns (e.g., repeating digits)
-- Duplicate detection prevents multiple calls to the same number
+- Duplicate detection prevents repeat calls to the same number. See [Repeat enquiries](/api-reference/initiate-lead#repeat-enquiries)
 - Required fields vary by endpoint - check individual documentation
 - Use the `masked` parameter to mask phone numbers in responses
 

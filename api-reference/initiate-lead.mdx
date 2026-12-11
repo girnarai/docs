@@ -128,11 +128,11 @@ description: "Create or validate a lead and optionally start initialization for 
   - **Validation errors / bad leads**
     - Returned when the lead fails validation during creation or duplicate checks.
     - Typical messages include:
-      - `"A call attempt has already been made to this phone number for this project"`
+      - `"A call attempt has already been made to this phone number for this project in the last week"` (see [Repeat enquiries](#repeat-enquiries))
       - `"Phone number contains repeating digits pattern"`
       - `"already exists for this project and process"`
-    - **These indicate a bad/invalid lead. Do not retry these leads via this API.**
-    - Recommended behavior:
+    - **Do not automatically retry these leads.** Except for repeat enquiries, they indicate a bad or invalid lead.
+    - Recommended behavior for invalid leads:
       - Mark the lead as invalid in your system.
       - Fix the underlying data (phone number, process, etc.) before attempting again as a new lead.
 
@@ -151,6 +151,15 @@ description: "Create or validate a lead and optionally start initialization for 
 - **500 Internal Server Error**
   - Unexpected server-side error.
   - Safe to retry with exponential backoff **only** for 5xx responses (not for 4xx).
+
+## Repeat Enquiries
+
+Where the repeat-call check applies, Uservox rejects a lead if its phone number was called in the same project in the last 7 days. Using a different process in that project doesn't avoid the check. If your organization checks duplicates across projects, calls made in its other projects count too.
+
+When a customer enquires again, for example about another model:
+
+- **The lead is still open:** use [Update Lead](/api-reference/update-lead) to add the new details to its `metadata`. Set `onlyIfOpen` to get an error if the lead has already closed.
+- **The lead is closed:** wait until the 7 days pass, then initiate a new lead. If you need to call sooner, contact support@uservox.ai about configuring your process to skip the check. DND rules still apply.
 
 ## Retry Guidance
 

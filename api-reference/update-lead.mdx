@@ -44,12 +44,16 @@ description: "Update a lead's metadata through the Uservox API and optionally mo
   Disposition reason (used with targetState "interested" or "lost")
 </ParamField>
 
+<ParamField body="onlyIfOpen" type="boolean">
+  Set to `true` to update the lead only if it's still open. If it's closed, the request returns `409` with `code: "LEAD_CLOSED"`.
+</ParamField>
+
 <ParamField body="userId" type="string">
   User ID for audit logging
 </ParamField>
 
 <Note>
-  If `metadata` is not provided, all other fields (except leadId, referenceId, projectId, processId, targetState, name, disposition, userId) will be merged into metadata.
+  If `metadata` is not provided, all other fields (except leadId, referenceId, projectId, processId, targetState, name, disposition, userId, onlyIfOpen) will be merged into metadata.
 </Note>
 
 ## Response
@@ -60,6 +64,10 @@ description: "Update a lead's metadata through the Uservox API and optionally mo
 
 <ResponseField name="message" type="string">
   Confirmation message (e.g., "Lead update initiated")
+</ResponseField>
+
+<ResponseField name="updateId" type="string">
+  Identifies this update. The webhook with the result carries the same value.
 </ResponseField>
 
 ## Webhook Notifications

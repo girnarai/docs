@@ -60,6 +60,16 @@ You may see additional fields inside `activity.result` beyond what's documented 
 
 ---
 
+## WhatsApp Conversations
+
+Uservox doesn't send a callback for each WhatsApp message. Once the chat goes idle, you get one Activity Update with `activity.type` set to `"whatsapp"`. Its `activity.result` includes the conversation's `evaluation`, with the disposition and summary. The transcript isn't included.
+
+By default, this callback is sent only when the chat marks the lead as interested. To get it for other outcomes, turn on **Send callbacks for all activities** on the callback. This also sends callbacks for other activity types.
+
+To receive incoming messages as they arrive, set up [webhook forwarding](/whatsapp/settings-and-messages#forward-incoming-webhooks).
+
+---
+
 ## Lead Event
 
 Fired for lead-level events not attached to a single activity — most commonly a **prevalidation failure** (e.g. the lead's number is on the DND registry and not whitelisted), but also other lead-lifecycle transitions.

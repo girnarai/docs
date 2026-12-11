@@ -1,0 +1,48 @@
+---
+title: "How the WhatsApp agent works"
+description: "What the Uservox WhatsApp agent can do in a chat, how the 24-hour window works, and how chat results reach your systems."
+---
+
+## Overview
+
+The WhatsApp agent chats with your customers on your connected WhatsApp number. It's the same agent you use for calls, with its own WhatsApp prompt.
+
+---
+
+## What it can use
+
+- **Webhook tools:** the agent can use its webhook-based tools during a chat, for example to check slots or book a test drive. Call controls, such as ending or transferring a call, don't apply.
+- **Earlier calls:** the agent can see transcripts of the lead's earlier calls.
+
+The agent always replies in Latin script. For example, it writes Hindi as Hinglish.
+
+---
+
+## What the voice agent knows about the chat
+
+If the customer has written on WhatsApp in the 24 hours before a call, the voice agent gets that chat as context. It gets a summary of a chat that has ended, or the recent messages of one that's still open.
+
+---
+
+## The 24-hour window
+
+WhatsApp allows free-text messages only within 24 hours of the customer's last message.
+
+| | What you can send |
+| :--- | :--- |
+| **Within 24 hours** | The agent replies freely. Your process can also send text or templates. |
+| **After 24 hours** | Approved templates only. |
+
+The agent doesn't switch to a template by itself. To restart a chat after the window closes, add a template step to your process. See [Create a template](/whatsapp/create-template).
+
+---
+
+## Message limits
+
+Call attempt settings don't count WhatsApp messages, so one limit can't cover both. You can have a separate cap on marketing templates sent to each number. Contact support@uservox.ai to set it up.
+
+---
+
+## Getting chat results
+
+Once a chat goes idle, Uservox can send its disposition and summary to your system. See [WhatsApp Conversations](/api-reference/lead-update-callback-payloads#whatsapp-conversations).

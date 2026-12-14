@@ -1,0 +1,41 @@
+---
+title: "Route an Instant Form to a voice process"
+description: "Map a Page form to a process so a new lead is called within seconds, and see what happens to the lead end to end."
+---
+
+## Map the form
+
+1. Open **Account settings**, then the **Facebook Ads** tab, then **Lead forms**.
+2. The Instant Forms published on the Page you granted are listed, with their status.
+3. Pick the process that should call these leads and save the mapping.
+
+Saving the mapping also subscribes the Page to the app's leadgen webhook. Without that subscription
+Meta does not deliver anything, which is why the mapping step is required even if the Page was granted
+during the connection.
+
+## What happens when someone submits the form
+
+1. Meta sends a `leadgen` webhook to Uservox.
+2. Uservox reads that lead from Meta with the Page and form you mapped.
+3. The lead is created in the project, with the form answers kept as lead fields.
+4. The mapped process starts the call.
+5. The outcome, the recording, the disposition and the agent summary are stored on the lead.
+
+If Meta delivers the same lead twice, the second delivery is recorded as a duplicate and does not
+create a second lead.
+
+## Field mapping
+
+The usual mapping is: `full_name` to the lead name, `phone_number` to the phone, `city` and any
+question you added on the form to the matching custom field. A lead without a valid phone number is
+rejected with a clear error rather than called.
+
+## Testing without spending money
+
+[Meta's Lead Ads Testing Tool](https://developers.facebook.com/tools/lead-ads-testing) sends a
+placeholder phone number instead of a real one, and it keeps one lead per form. To test the full path
+with no ad spend, map that placeholder to a number you control in the connection settings, then create
+a test lead. The lead appears in the project and the agent calls the number you set.
+
+Production leads always use the phone number the person submitted. The placeholder mapping applies to
+test leads only.

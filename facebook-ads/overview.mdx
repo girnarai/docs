@@ -1,0 +1,45 @@
+---
+title: "Facebook Ads and Lead Ads: how it works"
+description: "Connect your own Meta business once and every Instant Form lead becomes a Uservox lead, called by your voice agent within seconds."
+---
+
+## What the integration does
+
+You connect your Meta business to a Uservox project once. After that, each lead submitted on your
+Instant Form is read from Meta, created as a lead in that project, and passed to the voice process
+you mapped to the form. No CSV export, no manual dialling.
+
+The app is read-only on the Meta side:
+
+- it never creates, edits or pauses a campaign, ad set or ad
+- it never changes budgets or billing
+- it never posts to your Page, and never reads your Page inbox
+
+## Permissions and why each one is needed
+
+| Permission | Why Uservox asks for it |
+|---|---|
+| `business_management` | Lets you pick your own Meta business in the connect dialog, grant its assets, and keep that access alive for unattended lead delivery. |
+| `ads_read` | Reads your ad accounts, campaigns and insights so a call can be shown next to the campaign that produced it and its cost per lead. |
+| `pages_show_list` | Lists the Pages inside the business you selected so you can choose the Page that owns the form. |
+| `pages_read_engagement` | Reads the Instant Forms published on that Page so a form can be mapped to a process. |
+| `pages_manage_metadata` | Subscribes that Page to the app's leadgen webhook, once, so Meta delivers new leads in real time. |
+| `leads_retrieval` | Reads the answers of the lead that was just submitted and creates it in your project. |
+| `public_profile` | Records who connected the business to the project. |
+
+All seven are approved for Advanced Access, so any advertiser can connect their own business.
+
+## What is stored
+
+- The connection: business id, the granted ad accounts, Pages and pixel datasets, and the user who granted them.
+- The access token, encrypted at rest.
+- One row per lead event: the Meta leadgen id, the form, the status, and the created lead.
+- The lead itself, with its form answers, in the project it belongs to.
+
+Nothing is shared with third parties for advertising, and nothing is used to build profiles.
+
+## Next steps
+
+- [Connect your Meta business](/facebook-ads/connect)
+- [Route an Instant Form to a voice process](/facebook-ads/lead-routing)
+- [Troubleshooting](/facebook-ads/troubleshooting)

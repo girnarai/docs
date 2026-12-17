@@ -1,0 +1,99 @@
+---
+title: 'Emotion Tags'
+description: 'Make the agent sound excited, sympathetic, calm or amused with tags in square brackets'
+---
+
+## Overview
+
+Emotion tags tell the agent **how** to say a line, not just what to say. Put a tag in square brackets in front of the words it should colour:
+
+```
+[excited] Congratulations! Your loan has been approved.
+[sad] I'm sorry to hear that, I completely understand.
+[laughing] Oh no, nothing like that!
+```
+
+The caller hears the line spoken with that emotion. The tag itself is never read out.
+
+You can use tags in the lines you write into an agent's prompt, and you can tell the agent to add them to its own replies.
+
+## Supported Tags
+
+### Emotion
+
+`[happy]` `[excited]` `[cheerful]` `[warm]` `[friendly]` `[calm]` `[curious]` `[sad]` `[sorrowful]` `[angry]` `[annoyed]` `[frustrated]` `[nervous]` `[worried]` `[fearful]` `[apologetic]` `[empathetic]` `[sympathetic]` `[serious]` `[surprised]` `[confident]` `[hesitant]` `[thoughtful]` `[relieved]` `[playful]` `[sarcastic]` `[reassuring]`
+
+### Delivery
+
+`[whispering]` `[shouting]` `[softly]` `[slowly]` `[quickly]` `[pause]` `[short pause]` `[long pause]`
+
+### Sounds
+
+`[laughing]` `[chuckles]` `[giggles]` `[sighs]` `[gasps]` `[exhales]` `[inhales]` `[clears throat]` `[sniffs]` `[crying]`
+
+### Combining tags
+
+Put two or more in one bracket, separated by commas:
+
+```
+[whispering, worried] Please don't tell anyone yet.
+```
+
+## How Tags Behave
+
+- **Placement** — a tag applies to the sentence it is in. Put it at the start of the sentence for the clearest effect. Sounds such as `[laughing]` or `[sighs]` can also go mid-sentence, where the sound should happen.
+- **Any language** — tags are written in English, but the line can be in any language: `[excited] बधाई हो Sir! आपका loan approve हो गया है।`
+- **Unsupported voices** — not every voice supports every tag. When a voice can't perform a tag, the tag is removed automatically and the line is spoken normally. A tag is never read aloud.
+- **Unknown tags** — only the tags listed above are allowed. Anything else in square brackets, such as `[smiles]`, is removed before the line is spoken.
+
+<Note>
+Square brackets are reserved for tags. Don't use them for anything the caller should hear; use round brackets instead, e.g. `PAN and Aadhaar (KYC) documents`.
+</Note>
+
+## Using Tags in the Agent Prompt
+
+### In fixed lines
+
+Add the tag directly to lines the agent speaks word for word:
+
+```
+Opening line: "[warm] Namaste, I'm {{botName}} from Tata Motors. Is this a good time to talk?"
+Closing line: "[cheerful] Thank you for your time, have a great day!"
+```
+
+### In the agent's own replies
+
+Tell the agent when to use tags, and which ones:
+
+```
+Voice tone:
+- When the customer agrees or gets good news, start that reply with [excited].
+- When the customer shares a problem or bad news, start with [sympathetic].
+- When the customer is upset, start with [calm].
+- Use at most one tag per reply, and only the tags listed above.
+```
+
+<Tip>
+Use tags sparingly. One tag at the right moment sounds natural; a tag on every line sounds acted.
+</Tip>
+
+## Testing Tags
+
+Try a line before putting it in the prompt:
+
+1. Open the **Agent Details page → Advanced section → Voice Settings**.
+2. Under **Test Voice Pronunciation**, type a line with a tag, e.g. `[excited] Congratulations! Your loan has been approved.`
+3. Select the voice and click **Test Audio**.
+4. Remove the tag and test again to hear the difference.
+
+Some lines to try:
+
+| Line | What you should hear |
+|---|---|
+| `[excited] बधाई हो Sir! आपका loan approve हो गया है।` | Upbeat, celebratory |
+| `[sad] अच्छा Sir, कोई बात नहीं, मैं समझ सकती हूँ।` | Soft and sympathetic |
+| `[calm] आप tension मत लीजिए, मैं सब समझा देती हूँ।` | Calm and reassuring |
+| `[whispering] Sir, ये offer सिर्फ़ आज के लिए है।` | Whispered |
+| `अरे नहीं Sir [laughing] ऐसा कुछ नहीं है।` | A short laugh mid-line |
+
+See also [Voice Settings](/essentials/agent-voice-settings) for choosing the agent's voice.

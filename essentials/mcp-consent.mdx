@@ -23,9 +23,9 @@ Per-client steps, including Cursor, VS Code and Codex, are in [Connect your AI c
 
 The first time a client connects, Vox shows a consent screen listing the scopes it's requesting. A few things to know:
 
-- **Role-based defaults** — Admin users get full read/write access; other users get read-only by default.
+- **Role-based defaults** — Admin users get full read/write scopes (finance scopes only when the finance flag is set); project admins get write access to CRM and agents for the projects they administer; other users are read-only by default.
 - **Per-client access** — each client (claude.ai, Claude Code, a specific Claude Desktop install, etc.) gets its own grant. Denying or revoking one doesn't affect the others.
-- **Short-lived tokens** — access tokens last 15 minutes, and refresh tokens rotate on every use.
+- **Short-lived tokens** — access tokens last 15 minutes, and refresh tokens rotate on every use. Revoking a client revokes its refresh token; an access token that was already issued expires within 15 minutes.
 - **Sign-in** — uses your existing Vox account (Google or email/password), not a separate credential.
 
-You can revoke a client's access at any time from the same **MCP Connection** settings page.
+You can revoke a client's access at any time from the same **MCP Connection** settings page. Revocation stops the refresh token immediately; an already-issued access token is short lived and expires within 15 minutes.

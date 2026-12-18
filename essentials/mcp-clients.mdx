@@ -30,7 +30,7 @@ Or install it as a plugin, which registers the same server for you:
 
 ```text
 /plugin marketplace add girnarai/uservox-mcp
-/plugin install uservox-mcp@uservox
+/plugin install uservox@uservox
 ```
 
 
@@ -117,14 +117,16 @@ www-authenticate: Bearer realm="vox-mcp", error="missing_bearer",
 
 ## What you can do once connected
 
-- **Leads** — find, search, count, update, reset, or reschedule leads, and run an action across many at once.
+- **Leads** — find, search, count, read and update leads (for example the note on a lead), and delete or mark close-lost up to 5,000 leads by ID (dry run by default). Reset and reschedule are not available through MCP.
 - **Calls** — list conversations, read transcripts, summaries, and recordings by link.
-- **Analytics** — funnel, cohort, and lead-flow reports for a date range.
-- **Agents and processes** — read and edit prompts, variables, decisions, FAQ sets, and process steps.
-- **WhatsApp** — list and create templates, inspect chats, set button routes.
-- **Testing** — create and run agent test cases, and start simulated calls.
+- **Analytics** — funnel, cohort, and lead-flow reports for a date range; count or email a lead export to your own account email.
+- **Agents and processes** — read and edit prompts, variables, decisions, FAQ sets, and process steps; clone agents and processes; run process tests as dry runs.
+- **WhatsApp** — list, create, sync and delete templates; inspect chats; set button routes, send pacing and auto-reply rules; send one test template. Consent keywords, confirmation texts and the marketing cap are dashboard-only.
+- **Testing** — create and run agent test cases, process tests and conversation simulations. Process simulators and tests are dry runs; a conversation simulation replays user turns and places no phone call. Tool webhooks in a simulation can run live for staff only, while project admins are limited to recorded or stub webhooks.
 
-Tools are only listed when your token can call them: a read-only token never sees admin or billing tools.
+The connector does not place, schedule or dial calls, does not send broadcasts, does not move money and has no payment or credit top-up tool. Do-not-call (blacklist) entries can only be added or tightened; `phoneLists_remove` removes a whitelist entry only. Contact consent fields are not directly writable, and lead exports are emailed only to the signed-in user's own account email.
+
+Tools are only listed when your token can call them: a read-only grant sees the 89 read tools and no write, admin, billing or finance tools.
 
 ## Permissions and consent
 

@@ -134,6 +134,15 @@
             ]
           },
           {
+            "group": "Facebook Ads",
+            "pages": [
+              "facebook-ads/overview",
+              "facebook-ads/connect",
+              "facebook-ads/lead-routing",
+              "facebook-ads/troubleshooting"
+            ]
+          },
+          {
             "group": "Conversations",
             "pages": [
               "conversations/overview",

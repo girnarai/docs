@@ -1,0 +1,74 @@
+---
+title: "Variable Transforms"
+description: "Work out new values for the prompt with small pieces of code."
+---
+
+## Overview
+
+A prompt can use any value the call has, written as `{{name}}`. Sometimes the value you need is not there as it is: you have a principal and a penalty but want the total, or a full name but want the first name.
+
+A **variable transform** is a small piece of JavaScript that works out a new value from existing ones. Open an agent, choose **Advanced**, then **Variables**.
+
+---
+
+## Writing one
+
+Each transform has two parts:
+
+| Field | What it is |
+| :--- | :--- |
+| **Variable name** | The name the prompt will use, e.g. `totalDue` |
+| **Code** | JavaScript that returns one value |
+
+Read existing values through `args`. The values you read are detected automatically.
+
+```js
+return args.principal + args.penalty;
+```
+
+In the prompt, use the result like any other value: `Your total due is {{totalDue}}.`
+
+---
+
+## Examples
+
+**A sum**
+
+```js
+// totalDue
+return Number(args.principal) + Number(args.penalty);
+```
+
+**A first name**
+
+```js
+// firstName
+return String(args.name || '').split(' ')[0];
+```
+
+**A yes/no for a condition in the prompt**
+
+```js
+// isOverdue
+return Number(args.daysPastDue) > 0;
+```
+
+```text
+{{#isOverdue}}Your payment is overdue.{{/isOverdue}}
+{{^isOverdue}}Your payment is due soon.{{/isOverdue}}
+```
+
+**A fallback when a value is missing**
+
+```js
+// greetingName
+return args.name ? args.name : 'there';
+```
+
+---
+
+## Things to know
+
+- Values often arrive as text. Wrap numbers in `Number(...)` before doing arithmetic.
+- Guard against missing values, as in the examples above. A transform that fails leaves its variable empty.
+- Keep each transform to one job. Three short transforms are easier to check than one long one.

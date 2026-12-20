@@ -1,0 +1,95 @@
+---
+title: "Agent Workflow"
+description: "See an agent's call as steps and branches, and write a prompt that reads that way."
+---
+
+## Overview
+
+Every agent has a **prompt**: the instructions that tell it what to say and do on a call. The **Prompt** tab of an agent shows that prompt two ways at once:
+
+- **On the left**, the call as a column of steps, with each branch listed under the step it leaves from.
+- **On the right**, the prompt text those steps are read from.
+
+The steps are not a separate thing you maintain. They are worked out from the text every time it changes, so the two can never disagree. Click a step and the editor jumps to the text that makes it.
+
+Above the steps you see a count such as **7 steps · 2 branches**. The same count appears under each agent in the agents list, so you can tell a short, simple agent from a long, branching one without opening either.
+
+---
+
+## What counts as a step
+
+A line that starts a numbered part of the call:
+
+```text
+STEP 1: OPENING
+STEP 2: PURPOSE
+STEP 3: QUESTIONS
+STEP 4: CLOSING
+```
+
+`STEP`, `STAGE` and `PHASE` all work, in capitals or not, followed by a number and a title. Everything up to the next step belongs to that step.
+
+Agents made with the agent builder use the labels `STAGE 1 — OPENING`, `PURPOSE`, `Q1 — …`, `Q2 — …`, `CLOSING` and `ENDING BLOCK`. These are read as steps too.
+
+Each step shows:
+
+| On the step | Where it comes from |
+| :--- | :--- |
+| **Title** | The text after the number |
+| **A spoken line** | The first line in quotes inside the step |
+| **A blue tag**, e.g. `budget` | A value the step writes down, written as `[[budget]]` in the prompt |
+| **2 versions** | The same step written twice for two situations |
+| **varies by 3 conditions** | Wording inside the step that changes with `{{#variable}}…{{/variable}}` |
+
+---
+
+## What counts as a branch
+
+An **If** line inside a step that says where the call goes next:
+
+```text
+STEP 1: OPENING
+"Hello, am I speaking with {{name}}?"
+If it is a wrong number: apologise and end the call.
+If they are busy: ask for a time, then go to STEP 4.
+If they sound confused, repeat slowly.
+```
+
+The first two lines become branches, because each names a destination: the end of the call, and step 4. The third does not, so it stays part of the step. It tells the agent how to behave, not where to go.
+
+Phrases that are read as a destination include `go to STEP 3`, `proceed to STEP 3`, `NEXT: CLOSING`, `end the call` and `ENDING BLOCK`.
+
+A jump to the step that follows anyway is not shown as a branch.
+
+---
+
+## One step, two situations
+
+When the same step is written twice under different conditions, it is shown once with a **2 versions** tag:
+
+```text
+{{#is_predue}}
+STEP 2 — PURPOSE (case is Pre_Due): remind them of the due date.
+{{/is_predue}}
+{{^is_predue}}
+STEP 2 — PURPOSE (case is Post_Due): state the overdue amount.
+{{/is_predue}}
+```
+
+---
+
+## "Not written as steps"
+
+Many prompts are organised by topic instead of by step: a section on tone, a section on objections, a section on pricing. Such a prompt works, but there is no step-by-step call in it to draw, so the Prompt tab says **Not written as steps** and lists the sections instead.
+
+To get steps, number the parts of the call in the order they happen. You do not need to move the topic sections: they are listed under the steps as **sections that apply to the whole call**.
+
+<Tip>
+Start from an example in the agent builder. Every example is written as steps, so the outline is there from the first save. See [Agent Examples](/essentials/agent-examples).
+</Tip>
+
+---
+
+## What the steps do not do
+
+The step view is a way of reading the prompt. It does not enforce anything: the agent follows the text, as it always has. If you need the agent held to an order, see [Slot Graph](/essentials/slot-graph).

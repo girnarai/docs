@@ -1,0 +1,49 @@
+---
+title: "Agent Tools"
+description: "Let an agent look things up and take actions during a call."
+---
+
+## Overview
+
+A **tool** is something the agent can do during a call besides talk: look up a price, book a slot, transfer the call, end it. You describe the tool; the agent decides when to use it.
+
+Open an agent and go to the **Tools** tab. Each tool is a card. Closed, a card shows the tool's name, its description, how many parameters it takes, and an **Off** badge if it is disabled.
+
+---
+
+## The parts of a tool
+
+| Field | What it is |
+| :--- | :--- |
+| **Name** | What the agent calls it, e.g. `getModelPrice` |
+| **Description** | When to use it. The agent reads this to decide, so be specific: *"Call this to get the price of a vehicle in a city"* |
+| **Enabled** | Turn a tool off without deleting it |
+| **Waiting lines** | What the agent says while the tool runs |
+| **Parameters** | The values the agent must supply, each with a name, a type, a description and whether it is required |
+
+### Waiting lines
+
+A lookup can take a second or two. A waiting line fills that gap: *"One moment, let me check that for you."*
+
+- Type a line to add it, or pick one of the agent's saved messages.
+- Add more than one and the agent varies between them.
+- Add a language-specific set if the agent speaks more than one language.
+- Leave it empty for a tool that should run silently.
+
+### Parameters
+
+Describe each parameter the way you would to a new colleague: `city`: *"The city the customer wants the price for, e.g. Chennai."* A vague description produces wrong values.
+
+---
+
+## Mention the tool in the prompt
+
+Adding a tool does not make the agent use it. Say in the prompt when it should: *"When they ask about price, call getModelPrice before answering."*
+
+The Prompt tab warns you about tools that the prompt never mentions.
+
+---
+
+## Shared tools
+
+A tool marked **Shared from library** comes from your project's tool library and is used by other agents too. When you save a change to one, you are asked whether to update it for every agent or keep the change for this agent only.

@@ -1,0 +1,47 @@
+---
+title: "Slot Graph"
+description: "An optional layer that tracks which questions a call has answered."
+---
+
+## Overview
+
+Most agents need only a prompt. A **slot graph** is an optional layer on top: it keeps track, during the call, of which of the agent's questions have been answered, and makes that available to the prompt. It works from the agent's [Decisions](/essentials/decisions).
+
+Open an agent, choose **Advanced**, then **Graph**.
+
+<Note>
+A slot graph is not the step outline in the Prompt tab. The outline is a way of reading the prompt. A slot graph is something that runs during the call. An agent can have a clear outline and no graph, which is the usual case.
+</Note>
+
+---
+
+## When to consider one
+
+- The agent skips a question it was meant to ask, or asks one twice, even though the prompt is clear.
+- The agent ends the call before everything it needed was collected.
+
+If neither happens, you do not need one.
+
+---
+
+## Attaching a graph
+
+On the Graph tab, pick one of your project's graphs and **Attach**, or create a new one with **New graph**. A new graph has no questions of its own: it uses this agent's decisions.
+
+An agent can be on one graph at a time. Attaching it to another moves it.
+
+---
+
+## Live mode
+
+A graph has a live mode, and an agent can override it for itself.
+
+| Mode | Meaning |
+| :--- | :--- |
+| `off` | Attached, with no effect on calls yet |
+| `parks` | The first stage of turning it on |
+| `full` | Fully on |
+
+Attach at `off`, then move up one stage at a time and listen to calls after each change.
+
+A graph's finer settings are changed through an MCP client. See [MCP Clients](/essentials/mcp-clients).

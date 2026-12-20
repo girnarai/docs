@@ -1,0 +1,49 @@
+---
+title: "Opening and Silence Lines"
+description: "Control the exact words an agent starts a call with, and what it says when the caller is silent."
+---
+
+## Overview
+
+Most of what an agent says comes from its prompt, in its own words. A few lines are different: they are spoken **word for word**. These are the lines at the very start of a call, and the lines used when the caller says nothing.
+
+Two places on the agent page control them:
+
+- **Messages** holds the lines themselves.
+- **Advanced → Opening & silence lines** decides which line is spoken when.
+
+---
+
+## Messages
+
+Each message has a **title** and a **text**.
+
+```text
+intro: "Hello, this is Pooja from Sundaram Motors. Am I speaking with {{name}}?"
+```
+
+The text can use values from the lead, such as `{{name}}`.
+
+<Warning>
+A title is how the start of the call refers to a line. If you rename a message, anything pointing at the old title stops speaking. Change the text freely; rename titles with care.
+</Warning>
+
+---
+
+## Opening & silence lines
+
+This screen lists the fixed points at the start of a call. For each one you choose:
+
+- **Messages**: spoken in order.
+- **Message options**: one is picked at random, so calls do not all open identically.
+- **No-reply messages**: spoken if the caller stays silent at that point.
+
+The opening must always have at least one message. Without it the agent has nothing to say when the call connects.
+
+Avoid using the same wording for a no-reply message and the line that follows it. The caller would hear it twice in a row.
+
+---
+
+## How this relates to the prompt
+
+These lines cover the first seconds of the call. Everything after that comes from the prompt. The steps shown in the agent's **Prompt** tab are the prompt's steps, not these. See [Agent Workflow](/essentials/agent-workflow).

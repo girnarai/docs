@@ -1,0 +1,45 @@
+---
+title: "Capture Variables"
+description: "Decide what gets written down from each conversation."
+---
+
+## Overview
+
+After a conversation, Uservox reads what was said and writes down the values you asked for: a preferred colour, a promised payment date, a reason for not being interested. These are **capture variables**. They appear on the lead and in reports and exports, and a process can act on them.
+
+Open an agent and go to the **Capture** tab.
+
+---
+
+## Adding a variable
+
+| Field | What it is |
+| :--- | :--- |
+| **Name** | The field the value is stored under, e.g. `preferred_colour` |
+| **Prompt** | How to read the value from the conversation |
+| **Default value** | What to store when the conversation does not say |
+
+The prompt is an instruction, not a question for the caller. The caller never hears it.
+
+- **Good:** *"The colour the customer said they prefer. One word."*
+- **Too vague:** *"colour"*
+
+Say what form you want the answer in (a date, a number, one of a fixed list) and you get consistent values.
+
+---
+
+## When a later call says nothing
+
+A lead can be called more than once. By default, a value captured on an earlier call is kept if a later call does not mention it.
+
+Some values should not be kept: a requested callback time from last week is wrong today. Mark those variables so that a call which does not mention them clears them.
+
+---
+
+## Input capture
+
+**Input capture**, lower on the same tab, is a different thing. It lets the agent collect a value *during* the call, by keypad or by speech: an OTP, an account number, a PIN.
+
+For each one you choose whether it listens on the keypad or the microphone, and how many digits to keep.
+
+Use capture variables for what you want to know after the call. Use input capture when the agent needs exact digits from the caller while they are on the line.

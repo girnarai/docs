@@ -1,0 +1,72 @@
+---
+title: "Decisions"
+description: "Let what the agent says next depend on what the caller said earlier."
+---
+
+## Overview
+
+A **decision** is a question the call is read for while it is happening: *Did they agree to a test drive? Which plan did they pick? Did they mention a competitor?*
+
+The answer is stored in a variable. The prompt can read that variable, so the agent's next words can depend on it.
+
+Open an agent, choose **Advanced**, then **Decisions**.
+
+---
+
+## Example
+
+A decision with the key `wants_test_drive` sets `{{dec_wants_test_drive}}`. In the prompt:
+
+```text
+{{#dec_wants_test_drive}}
+Offer two slots this week and confirm one.
+{{/dec_wants_test_drive}}
+```
+
+The text between the tags is given to the agent only once the caller has said yes.
+
+---
+
+## The parts of a decision
+
+| Field | What it is |
+| :--- | :--- |
+| **Title and key** | A name for you, and the key that forms the variable name `dec_<key>` |
+| **Answer is** | The kind of answer (see below) |
+| **Read when** | Which turns of the call are read for it |
+| **Mode** | Whether it is live |
+
+**Answer is**
+
+| Kind | Use it for |
+| :--- | :--- |
+| Yes / no | A yes-or-no question |
+| Which option | One of a fixed list you define |
+| Answered (with words) | Whether the caller answered, and what they said |
+| Bot said a line | Whether the agent has said a particular thing |
+| Caller mentioned | Whether the caller brought something up |
+
+**Read when**
+
+| Setting | Meaning |
+| :--- | :--- |
+| Every caller turn | Checked each time the caller speaks |
+| Right after the bot asks | Checked only on the reply to the agent's question |
+| Every turn until answered | Checked until there is an answer, then left alone |
+| On the bot's turns | Checked when the agent speaks |
+
+**Mode**
+
+| Mode | Meaning |
+| :--- | :--- |
+| Off | Not read |
+| Shadow | Read and logged, but nothing reaches the prompt. Use it to check a decision before it goes live |
+| On | Read, and its variable is set on calls |
+
+---
+
+## Things to know
+
+- **A decision the prompt never reads changes nothing.** The Decisions tab lists each variable to copy into the prompt; click it to copy.
+- **Start in Shadow.** Look at a few calls to confirm it reads answers the way you expect, then switch it On.
+- The lower table on the tab lists every variable this agent's prompt can read from decisions, with what sets each one.

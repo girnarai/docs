@@ -1,0 +1,50 @@
+---
+title: "Agent Test Suite"
+description: "Save conversations as tests and replay them every time the prompt changes."
+---
+
+## Overview
+
+A **test case** is a conversation with the outcome it should have. The **test suite** replays every test case against the agent as it is now and shows which ones fail.
+
+It answers one question: *did my last prompt change break something that used to work?*
+
+Open an agent, choose **Advanced**, then **Test Suite**.
+
+---
+
+## The fastest way: from an MCP client
+
+Most test cases start as a real call that went wrong. If you use Uservox from an MCP client such as Claude, you can hand it the whole loop:
+
+```text
+Take conversation <paste the conversation link>, add it as a test case for this
+agent with the outcome it should have had, then fix the prompt and re-run the
+test until it passes. Show me the prompt change before you save it.
+```
+
+The client reads the conversation, creates the test case, simulates the call against the current prompt, proposes a change, and repeats until the test passes. You review the change before it is saved.
+
+To connect a client, see [MCP Clients](/essentials/mcp-clients).
+
+<Note>
+A recording of this loop will be added here.
+</Note>
+
+---
+
+## From the page
+
+- **Create from Conversations** picks real conversations of this agent and turns them into test cases.
+- **Create Collection** groups test cases so they can be run together, for example *everything about wrong numbers*.
+- **Run** replays a collection and reports, for each test case, whether the outcome matched.
+
+---
+
+## What makes a good test case
+
+- **One thing each.** A test for "handles a wrong number" should not also depend on the closing line.
+- **Real callers.** A conversation that actually happened finds problems an invented one does not.
+- **Keep the failures.** Every call that goes wrong and gets fixed is a test worth keeping. The suite then guards against that mistake returning.
+
+For trying an agent by hand, see [Test Conversation](/essentials/test-conversation). For simulated calls, see [Simulation](/essentials/simulation).

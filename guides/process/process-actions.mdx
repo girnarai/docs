@@ -1,0 +1,326 @@
+---
+title: 'Process Actions'
+description: 'What each action you can add to a process step does, the fields it takes, and what you can branch on afterwards'
+---
+
+## Overview
+
+Each step (node) in a process's Flow editor holds one or more **node actions**. A node action has a **trigger** (when it runs) and one or more **actions** (what it does). This page describes every action you can pick, with an example for each.
+
+For how steps, triggers and routes fit together, see [Process Configuration Guide](/guides/process/process-configuration-guide). To try a step's logic on a test lead before going live, use the [Lead Simulator](/guides/process/lead-simulator).
+
+<Info>
+For most actions the editor shows each field's internal name, such as `window` or `flowId`. This page gives the field's meaning with that name next to it, so you can match the two.
+</Info>
+
+## Lead fields: metadata and learned data
+
+Many actions read values from the lead. A lead carries two sets of fields:
+
+- **metadata**: what came in with the lead, from a file upload or the API. For example, `metadata.loan_amount` or `metadata.nominee_phone`.
+- **learnedData**: what the process collected along the way, such as values the agent captured on a call, results saved from a webhook, or the last WhatsApp status. For example, `learnedData.preferred_time`.
+
+Where an action asks for a field, write `metadata.<name>` or `learnedData.<name>`. Some actions also accept just the name; they say so below.
+
+### Saving an action's result
+
+Actions that return data (Webhook Call, Webhook Transform, Transform, Phone Lookup, Send To Process, Freshdesk) show two extra boxes:
+
+- **Set Variables**: save chosen parts of the result into learnedData, as `new name → path in the result`. Example: `{ "loanStatus": "data.status" }` saves the response's `data.status` as `learnedData.loanStatus`.
+- **Set Variable to Key**: save the whole result under one name.
+
+Conditions on later steps can read anything in metadata or learnedData, so **save a result with Set Variables before you branch on it**. The exceptions are dispositions from calls and conversation checks, which drive the step's success, failure and neutral routes directly.
+
+### Putting lead values into text
+
+Several actions accept `{{field}}` placeholders that are filled in from the lead when the action runs:
+
+| Where | How it works |
+|---|---|
+| Send WhatsApp text, Send SMS variables | Placeholders can sit inside text: `Hi {{name}}, your EMI of {{emi_amount}} is due`. |
+| Send WhatsApp template variables | Each variable must be a single placeholder, such as `{{name}}` or `{{emi_amount}}`. |
+| Webhook Call, Webhook Transform, Create Freshdesk Ticket | Use **triple braces** for values that may contain `/`, `&` or quotes, such as dates and URLs: `{{{due_date}}}`. Double braces escape those characters. |
+| Send Email, Add Lead Metadata, Phone Lookup | No placeholders. The text is used exactly as typed. |
+
+---
+
+## Calling
+
+### Make Call
+
+Places an AI call to the lead with the chosen agent. When the call ends, its disposition decides which route the lead takes: success, failure, or neutral (with separate routes for not connected, no answer and busy).
+
+| Field | Meaning |
+|---|---|
+| `flowId` | The agent that makes the call. You can route to different agents by lead data with [Conditional Flow](/guides/process/conditional-flow). |
+
+Calls go out only inside the process's calling windows. A lead whose step has no agent set waits and is checked again later; no call attempt is used.
+
+### Schedule Call
+
+Works out **when** the next call should happen and stores it on the lead as `learnedData.scheduledTime`. Put the Make Call on the next step with the **Scheduled At Time** trigger; it waits until that time. Every computed time is moved into the calling windows.
+
+| Field | Meaning | Example |
+|---|---|---|
+| `callType` | A label for your own reference. | `follow_up` |
+| `window` | The default delay. | `TWO_HOURS`, `NEXT_DAY`, `NEXT_CALLING_WINDOW`, or Custom (minutes / hours) |
+| `windowOnConnected` / `windowOnNotConnected` | Use a different delay depending on whether the last call connected. | Connected: `NEXT_WEEK`; not connected: `FOUR_HOURS` |
+| `windowOnDisposition` | A delay per disposition of the last call. | `Busy_Callback` → `THIRTY_MINUTES` |
+| `instruction` | Plain-English instruction. The AI reads the last conversation and picks a time. | "Call back when the customer asked; if unclear, tomorrow evening" |
+| `instructionOnDisposition` | An AI instruction per disposition. | `Callback_Requested` → "Use the time the customer gave" |
+| `dateField` | Schedule from a date stored on the lead. List several with `\|` to use the first one that has a value. | `walkin_date` or `rescheduled_date\|walkin_date` |
+| `dateOffsetHours` | Hours before (negative) or after the date in `dateField`. | `-24` for a day before |
+
+When several are set, the first that applies wins, in this order: `dateField`, a callback time the customer asked for, the disposition rules, `instruction`, connected/not-connected, then `window`. If nothing is set, the call goes in the next calling window.
+
+<Warning>
+A callback time the customer asked for on the call takes priority over your windows. To override it, set an AI instruction.
+</Warning>
+
+The date in `dateField` is read when the lead reaches the step. If the date changes later, reschedule the lead.
+
+---
+
+## Messaging
+
+### Send WhatsApp template
+
+Sends an approved WhatsApp template from the number connected under **WhatsApp → Settings**. Replies can be answered by an agent or only recorded on the lead.
+
+| Field | Meaning |
+|---|---|
+| Template | The approved template to send. |
+| Language | Optional. Defaults to the template's own language. |
+| Variables | One value per `{{1}}`, `{{2}}`… in the template, e.g. `{{name}}`. The number of values must match the template. |
+| Agent that answers replies | The agent that handles the conversation if the customer replies. |
+| Replies | **Agent** answers replies, or **Record only**. |
+| Block opted-out numbers | Who gets blocked after a STOP: marketing messages only; all WhatsApp messages; or all messages and calls, with the lead marked lost. |
+| Disposition on STOP | With the last option above: what the lead is recorded as when it is lost on a STOP. |
+| Keep buttons working for 24 h | Button taps on this message keep routing the lead for 24 hours after it moves on. |
+
+If the message is not sent because of an opt-out or a sending limit, the lead gets `learnedData.whatsappSendSkipped` set to the reason (for example `opted_out`). Branch on that field to handle those leads. Button taps and replies are covered in [WhatsApp Events](/essentials/whatsapp-events).
+
+### Send WhatsApp text
+
+Sends a free-text WhatsApp message (up to 4,096 characters), e.g. `Thanks {{name}}! We have your request and will call you shortly.`
+
+<Warning>
+WhatsApp only allows free text within 24 hours of the customer's last message. Outside that window the message is skipped. Use a template for first contact.
+</Warning>
+
+### Send SMS
+
+Sends a saved SMS template through the provider set up under **SMS → Settings**.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Template | The registered template. | |
+| Variables | A value for each template variable. | `{ "name": "{{name}}", "amount": "{{emi_amount}}" }` |
+
+Promotional templates are sent only between 9:00 and 21:00 IST. If a send is skipped (missing values, opt-out, or outside those hours), the lead gets `learnedData.smsSendSkipped` set to the reason.
+
+### Send Email
+
+Sends an HTML email to the lead's email address (or `metadata.email`).
+
+| Field | Meaning |
+|---|---|
+| `from` | The sender address. Contact support to set up a sender for your account. |
+| `subject` | Subject line. |
+| `content` | The email body, in HTML. |
+
+Subject and body are sent exactly as typed; placeholders are not filled in.
+
+---
+
+## Waiting and checking WhatsApp conversations
+
+### Schedule Conversation Check
+
+Sets a wait (days, hours, minutes, seconds) before the next step runs, usually a Check Conversation. Choose **WhatsApp Conversation Check** as the type. Example: `hours: 2` to give the customer two hours to reply.
+
+### Check Conversation
+
+Looks for a WhatsApp conversation with the lead in the period you set (days, hours, minutes, seconds) and routes on how it went. Choose **WhatsApp Conversation Check** as the type.
+
+- **No conversation:** disposition `NO_RESPONSE`, which takes the neutral route.
+- **Conversation finished:** the conversation's own disposition decides the route, and `learnedData.lastWhatsappStatus` is updated.
+
+### Move on if no response
+
+If the lead is still on this step after the wait, moves it to another step, optionally recording a disposition. If the lead has already moved on, nothing happens.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Days / hours / minutes / seconds | How long to wait. | `days: 1` |
+| Move to step | Where the lead goes. Required. | `Follow-up call` |
+| Disposition | Optional disposition to record. | `No_Response` |
+| Wait until the time in this lead field | Wait until a time stored on the lead instead, such as a callback the customer asked for. Falls back to the fixed wait if the field is empty or in the past. | `nextCallbackRequestTime` |
+| Longest wait for that time (days) | A cap on that wait. | `7` |
+
+---
+
+## Moving and closing leads
+
+### Send To Process
+
+Moves the lead into another process by creating a copy of it there. The copy carries the lead's metadata, everything in learnedData, a summary of its history, and the same reference ID.
+
+The copy can be addressed to **a different person**, using a phone number and name already stored on the lead.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Process | The process the copy goes into. Required. | `Gold Loan – Nominee` |
+| New lead phone from field | Optional. The field whose value becomes the copy's phone number. | `metadata.nominee_phone` |
+| New lead name from field | Optional. The field whose value becomes the copy's name. First and last name are taken from it. | `metadata.nominee_name` |
+| If that field is empty | **Fail the action** (default), or **Don't transfer**. | |
+
+Fields can be `metadata.<name>`, `learnedData.<name>`, or just the name, which is looked up in metadata first and then in learnedData. You can fill in only the phone field; the copy then keeps the original name.
+
+When the contact is changed, the original phone and name stay on the copy as `metadata.originalPhone` and `metadata.originalName`, so the new process's agent can still say whose account it is calling about.
+
+**Example: call the nominee when the borrower can't be reached.** A Gold Loan lead was uploaded with the nominee's details as extra columns:
+
+```
+name:  Suresh Patil
+phone: 9876543210
+metadata:
+  loan_amount:   250000
+  nominee_name:  Kavita Patil
+  nominee_phone: 9123456789
+```
+
+On the step the lead reaches when calls don't connect, add **Send To Process** with:
+
+- Process: **Gold Loan – Nominee**
+- New lead phone from field: `metadata.nominee_phone`
+- New lead name from field: `metadata.nominee_name`
+
+The lead created in the Nominee process has name **Kavita Patil**, phone **9123456789**, `metadata.originalName` **Suresh Patil**, `metadata.originalPhone` **9876543210**, and `loan_amount` as before.
+
+**When some leads have no nominee.** Pick one of:
+
+- Route only leads that have the field to this step, with a condition such as `nominee_phone` *is not empty*.
+- Set **If that field is empty** to **Don't transfer**, and save the result with Set Variables `{ "nomineeTransferred": "transferred" }`. A later condition can then send leads where `nomineeTransferred` is `false` somewhere else, such as Lost.
+
+With **Fail the action**, a lead without the field shows as a failed step.
+
+<Info>
+The copy goes through the receiving process's duplicate checks with its new phone number. The [Lead Simulator](/guides/process/lead-simulator) does not create the copy; it only shows that the step would run.
+</Info>
+
+### Close Lead
+
+Ends the lead as **Lost** or **Interested** with a disposition, after an optional delay.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Days / hours / minutes / seconds | Delay before closing. Leave all empty to close now. | `days: 3` |
+| Status | `lost` (default) or `interested`. | `lost` |
+| Disposition | The disposition to record. Defaults to "Auto-closed". | `Not_Reachable` |
+
+A lead that is already closed is not closed again.
+
+---
+
+## Updating lead data
+
+### Add Lead Metadata
+
+Writes fixed values into the lead's metadata. Either fill in **Data** as a set of names and values, e.g. `{ "campaign": "diwali", "segment": "gold" }`, or a single **Key** and **Value**. Values are stored exactly as typed.
+
+### Collect Attribute
+
+Adds the current value of a field to a running list in learnedData, building a history such as every disposition the lead has had.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Key | The field to read. | `lastDisposition` |
+| Save As | The list's name. Defaults to the key. | `dispositionHistory` |
+| Unique | Fill in any value to skip values already in the list. Leave it **blank** to keep duplicates. | `yes` |
+
+### Transform
+
+Works out a new value from lead fields, with a ready-made **Quick Transform** or a short piece of JavaScript. Save the output with Set Variables `{ "myField": "value" }`.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Variables | The lead fields to use. | `emi_amount` |
+| Quick Transform | A ready-made conversion applied to the first variable. | Number to words, Indian number format, upper case, first word only, format date, date to words |
+| Code | A JavaScript function body that returns the value. It receives the chosen variables as `args`. | `return args.emi_amount > 50000 ? 'high' : 'low';` |
+
+Use either a Quick Transform or Code, not both.
+
+### Phone Lookup
+
+Finds other leads in the project with the same mobile number, for example to avoid creating a second enquiry for the same person.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Phone | Number to look up. Defaults to the lead's phone. | |
+| Scope | `project` (default) or `process`. | |
+| Only these processes | Limit the search to these processes. | |
+| Look back (days) | Only leads created in the last N days. | `30` |
+| Match current states | Only leads currently on these steps. | |
+| Match past dispositions | Only leads that have had one of these dispositions. | `Interested` |
+| External ID fields | Where the other system's ID is kept. Defaults to the reference ID. | `metadata.leadid` |
+| Only leads with an external ID | Ignore matches without that ID. | |
+
+The result has `status` (`found`, `not_found` or `error`), the number of matches, and details of the most recent match. Save `status` with Set Variables and branch on `not_found`, not on "not found", so a lookup that could not run is not mistaken for no match.
+
+---
+
+## Integrations
+
+### Webhook Call
+
+Calls your own API from the flow, to send data or to fetch it.
+
+| Field | Meaning | Example |
+|---|---|---|
+| URL | The endpoint. | `https://api.example.com/leads/{{{referenceId}}}/status` |
+| Method | GET, POST, PUT, PATCH or DELETE. | `POST` |
+| Headers | Request headers. | `Authorization: Bearer <token>` |
+| URL Params | Query parameters. Empty values are left out. | |
+| Body | Request body. | `{ "mobile": "{{phone_number}}", "name": "{{{name}}}" }` |
+| Requires Whitelisting | Send from a fixed IP address, for APIs that only accept listed IPs. Contact support for the address. | |
+| Send as form (multipart) | Send the body as form data instead of JSON. | |
+| Conditionals | Fields that must have a value; otherwise the call is skipped. | |
+| Don't Block | Continue the flow without waiting for the response. | |
+
+Save parts of the response with Set Variables, e.g. `{ "approved": "data.approved" }`, then branch on `approved`. Requests time out after 150 seconds. See [Process Configuration Guide](/guides/process/process-configuration-guide#how-to-set-up-and-test-each) for ways to test a webhook.
+
+### Webhook Transform
+
+A Webhook Call followed by Transform code that reads the response. The code gets the response as `response.result`. Example: Variables `response.result.data.limit`, Code `return args.response.result.data.limit;`, then Set Variables `{ "creditLimit": "value" }`.
+
+### Create Freshdesk Ticket
+
+Creates a ticket in your Freshdesk account.
+
+| Field | Meaning | Example |
+|---|---|---|
+| Domain | Your Freshdesk subdomain only. | `acme` for acme.freshdesk.com |
+| API Key | A Freshdesk API key. | |
+| Requester ID | The Freshdesk contact the ticket is for. Needed for the ticket to be created. | |
+| Subject / Description | Ticket text. Placeholders are filled in. | `Callback request from {{name}}` |
+| Priority, Status, Source, Type, Tags, Group ID, Product ID, CC Emails, Custom Fields | Standard Freshdesk ticket fields. | Priority `1`–`4` |
+
+The created ticket is in the result; save its ID with Set Variables `{ "ticketId": "id" }`.
+
+### Search and Create Freshdesk Ticket
+
+Finds the Freshdesk contact by the lead's phone number, creates the contact if there isn't one, then creates the ticket. It takes the same fields as Create Freshdesk Ticket. Only Custom Fields take placeholders here.
+
+---
+
+## Legacy vendor actions
+
+These connect to specific vendors' WhatsApp or automation accounts and are kept for existing processes. New processes should use the actions above.
+
+| Action | What it is |
+|---|---|
+| Send Rampwin WhatsApp | Sends a template through a RampWin WhatsApp account. |
+| Send Rampwin webhook | Sends the lead's phone to a RampWin webhook. |
+| Send SmartPing WhatsApp | Sends a template through a SmartPing WhatsApp account. |
+| Trigger LimeChat automation | Sends an event to a LimeChat automation. |

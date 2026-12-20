@@ -10,43 +10,41 @@ UserVox lets you build intelligent voice AI agents that can talk naturally, foll
 To start building an agent:
 
 1. Go to **Agents** in the left menu.
-2. Click **“Duplicate an existing Agent.”**
+2. Click **New agent**. This opens the agent builder.
+3. Pick the example closest to what you need. The right-hand side shows the call it makes, step by step. See [Agent Examples](/essentials/agent-examples).
+4. Click **Next**, then change the persona and the questions to suit you. The outline of the call updates as you go.
+5. Test it, then **Deploy**. This creates the agent and opens its page.
 
-![Screenshotfrom2025 10 2502 41 39 Pn](/images/Screenshotfrom2025-10-2502-41-39.png)
+To copy an agent you already have instead, use the duplicate button on its row in the agents list.
 
-1. Enter the **Agent Name** and **Description**.
-2. Click **Save** — this opens the agent’s configuration dashboard.
-
-Once created, you’ll see multiple tabs such as **Details**, **Try**, **Steps**, **Tools**, **Prompts**, **Capture**, and **Test Questions**.
+An agent's page has these tabs: **Prompt**, **Details**, **Messages**, **Try**, **Tools** and **Capture**. Less common settings (opening and silence lines, variables, the test suite, decisions, the slot graph) are under **Advanced**.
 
 ---
 
-## 2. Adding the Prompt (Agent Guideline)
+## 2. The Prompt
 
-Navigate to the **Details** tab to define the agent’s **Prompt** — the set of conversation rules or scripts that guide how your AI speaks.
+The **Prompt** tab is where you write _who the agent is_, _what it should say_, and _how it should respond_.
 
-**Purpose:**\
-This is where you write _who the agent is_, _what it should say_, and _how it should respond_.
-
-**Example:**
+The tab shows the prompt two ways: the call as a column of steps on the left, and the text on the right. Click a step to jump to its text. The steps are read from the text, so write the call as numbered steps:
 
 ```
-Hello, I am Pooja calling from Elite फॉक्सवैगन. How are you today?
+STEP 1: OPENING
+"Hello, I am Pooja calling from Elite Volkswagen. Am I speaking with {{name}}?"
+If it is a wrong number: apologise and end the call.
 
-If the user responds positively:
-“I’m calling today just to verify if our sales consultant has been able to get in touch with you regarding your interest.”
+STEP 2: VERIFICATION
+"I'm calling to check whether our sales consultant has been in touch with you."
+
+STEP 3: FOLLOW-UP QUESTIONS
+...
+
+STEP 4: CLOSING
+...
 ```
-
-You can structure it into clear sections such as:
-
-1. Greeting
-2. Verification
-3. Follow-up Questions
-4. Closing
 
 Use placeholders like `{{sirOrMam}}`, `{{city}}`, or `{{hindi_model}}` for dynamic personalization.
 
-![Screenshotfrom2025 10 2500 28 46 Pn](/images/Screenshotfrom2025-10-2500-28-46.png)
+For how steps and branches are read, see [Agent Workflow](/essentials/agent-workflow).
 
 ---
 

@@ -15,6 +15,7 @@ Already documented elsewhere:
 - **Routing calls to a process** — [Setting Up and Monitoring Incoming Calls](/essentials/setup-incoming), [Incoming Call Routing](/guides/process/incoming-call-routing)
 - **Testing a process's branching logic** — [Lead Simulator](/guides/process/lead-simulator)
 - **Editing a process via AI chat** — [AI Process Assistant](/guides/process/ai-process-assistant)
+- **Every node action, with fields and examples** — [Process Actions](/guides/process/process-actions)
 - **Routing by lead data at runtime** — [Conditional Flow](/guides/process/conditional-flow)
 - **Adding a Lead Update Callback** — [How to Add a Webhook to a Process](/guides/process/how-to-add-webhook-to-a-process)
 - **Agent-side tools, knowledge, and prompts** — [Creating and Editing an Agent](/essentials/create-edit-agent), [Prompt Builder](/essentials/prompt-builder), [Adding Knowledge to Your Agent](/essentials/add-knowledge-to-agent), [FAQ Sets](/essentials/faq-sets)
@@ -61,7 +62,7 @@ There are three ways to begin, beyond building one field-by-field:
 
 ## Node Actions Reference
 
-A **Node** in the Flow editor holds one or more **Node Actions**, each with a *Trigger* (when it fires) and one or more *Actions* (what it does). These six cover day-to-day process building:
+A **Node** in the Flow editor holds one or more **Node Actions**, each with a *Trigger* (when it fires) and one or more *Actions* (what it does). These cover day-to-day process building. For every action, its fields and examples, see [Process Actions](/guides/process/process-actions).
 
 | Action | Key fields | When to use it |
 |---|---|---|
@@ -70,7 +71,7 @@ A **Node** in the Flow editor holds one or more **Node Actions**, each with a *T
 | **Webhook Call** | URL, Method, Headers, URL Params, Body | Talk to your own systems mid-flow — push a notification, fetch data, trigger an internal process. See [testing notes above](#how-to-set-up-and-test-each) |
 | **Close Lead** | Delay (days/hrs/min/sec), Status (Lost / Interested), Disposition | Formally end a lead's journey with a final outcome, so it stops being called and reporting reflects the real result |
 | **Send RampWin WhatsApp** | Channel ID, Namespace, API Key, Template Name (+ optional parameters) | Send a templated WhatsApp message through the RampWin vendor integration, when this project's WhatsApp channel is provisioned via RampWin |
-| **Send To Process** | Target Process | Move a lead into a different process entirely — e.g. it qualifies out of "cold outreach" into "warm nurture" |
+| **Send To Process** | Target Process, optional phone/name fields | Move a lead into a different process entirely — e.g. it qualifies out of "cold outreach" into "warm nurture", or call a nominee when the borrower can't be reached. See [Send To Process](/guides/process/process-actions#send-to-process) |
 
 <Info>
 There are more action types available under the hood (Transform, Freshdesk tickets, Limechat automation, etc.), but they either require writing code or are used rarely. Ask a technical teammate if a scenario needs one of those.

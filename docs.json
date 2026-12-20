@@ -86,6 +86,7 @@
             "pages": [
               "essentials/process",
               "guides/process/process-configuration-guide",
+              "guides/process/process-actions",
               "essentials/create-edit-process",
               "guides/process/incoming-call-routing",
               "essentials/call-transfer",

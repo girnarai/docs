@@ -161,7 +161,11 @@
               "whatsapp/create-template",
               "whatsapp/import-templates",
               "whatsapp/send-test-template",
+              "whatsapp/inbox",
+              "whatsapp/team",
+              "whatsapp/campaigns",
               "whatsapp/settings-and-messages",
+              "whatsapp/users-and-access",
               "whatsapp/whatsapp-agent"
             ]
           }

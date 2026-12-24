@@ -18,6 +18,25 @@ The agent always replies in Latin script. For example, it writes Hindi as Hingli
 
 ---
 
+## Hand a chat to your team
+
+The agent can hand a chat to a person in your team, for example when the customer asks for one or wants to discuss a price. Add an instruction that names the tool `transfer_to_human` to the agent's **WhatsApp prompt**, for example:
+
+```text
+If the customer asks to talk to a person, or asks about the on-road price or exchange value,
+call transfer_to_human with a short reason.
+```
+
+The agent can use the tool only when the prompt names it. When it hands over:
+
+- the chat moves to the [Inbox](/whatsapp/inbox), with the reason shown to your team;
+- the agent tells the customer that a team member will reply, or passes on your [away message](/whatsapp/team#business-hours-and-away-message) outside business hours;
+- the agent stops replying until your team closes the chat.
+
+Your team can also take a chat over from the agent at any time in the Inbox.
+
+---
+
 ## What the voice agent knows about the chat
 
 If the customer has written on WhatsApp in the 24 hours before a call, the voice agent gets that chat as context. It gets a summary of a chat that has ended, or the recent messages of one that's still open.

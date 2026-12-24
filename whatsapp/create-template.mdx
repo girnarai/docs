@@ -21,7 +21,7 @@ Templates need a connected WhatsApp Business Account. See [Connect your WhatsApp
 
 ## Create a template
 
-Click **Create template**. Fill in the form on the left; the **Preview** on the right shows the message as customers will see it, updating as you type.
+Click **Create template**, or **From library** to start from a ready-made template (see [Template library](#template-library)). Fill in the form on the left; the **Preview** on the right shows the message as customers will see it, updating as you type.
 
 ![Create template form with live preview](/images/whatsapp/create-template-form.png)
 
@@ -30,13 +30,17 @@ Click **Create template**. Fill in the form on the left; the **Preview** on the 
 | **Name** | Lowercase letters, numbers and underscores only, e.g. `service_booking_confirmation`. Other characters are replaced automatically; the form shows the name that will be saved. |
 | **Language** | The language the message is written in. Create one template per language. |
 | **Category** | **Utility** for updates about something the customer asked for (confirmations, reminders). **Marketing** for offers and promotions; it costs more per message. **Authentication** for one-time codes. |
-| **Header** (optional) | A short bold title above the message. It can contain one value, `{{1}}`. |
+| **Header** (optional) | A short bold title above the message, which can contain one value, `{{1}}`. Or a **photo, video or PDF**: you upload a sample for Meta's review, and choose the real file each time you send it, from the [Inbox](/whatsapp/inbox#send-a-template) or a [campaign](/whatsapp/campaigns). |
 | **Body** | The main message. Use `{{1}}`, `{{2}}`, `{{3}}`… for values that change per customer, such as a name or a date. |
 | **Sample values** | One example for each `{{n}}`. **Required by Meta** to review the template. |
 | **Footer** (optional) | A short grey line under the message, e.g. your business name. |
 | **Buttons** (optional, up to 3) | **Quick reply** (the customer taps a reply), **Visit website** (opens a link) or **Call phone**. |
 
-When it looks right, click **Submit for review**.
+**Ask permission to call:** tick this box to add a button that lets the customer allow WhatsApp calls from your number. Use it when your team wants to call customers on WhatsApp.
+
+![Ask permission to call option](/images/whatsapp/template-call-permission.png)
+
+When everything looks right, click **Submit for review**.
 
 ![Template submitted for review](/images/whatsapp/create-template-submitted.png)
 
@@ -46,6 +50,37 @@ When it looks right, click **Submit for review**.
 - Number values in order (`{{1}}`, `{{2}}`, `{{3}}`) and don't start or end the body with a value.
 - Give realistic sample values, e.g. `Priya` rather than `test`.
 - Avoid excessive punctuation, all-caps and misleading text.
+
+---
+
+## Template library
+
+Click **From library** to pick one of 13 ready-made templates for dealers, in four groups:
+
+- **Service:** service due reminder, service booking confirmed, vehicle ready for pickup, insurance renewal due.
+- **Sales:** test drive invite, test drive confirmed, follow-up on an enquiry, booking confirmation, delivery date, feedback after a visit.
+- **Offers:** festive offer, exchange your old vehicle.
+- **Account:** login code (OTP).
+
+![Template library](/images/whatsapp/template-library.png)
+
+Click a template to preview it, then **Use this template**. It opens in the Create form, already filled in, so you can change the name, text and buttons before you submit it. Meta reviews it like any other template.
+
+---
+
+## One-time password (OTP) templates
+
+Choose the **Authentication** category to make a template for login or verification codes. WhatsApp writes the message itself, e.g. *"123456 is your verification code."*, so there's no body to type. Choose:
+
+- **Copy code button** (the customer taps to copy the code), or **One-tap autofill** for your Android app. One-tap needs the app's package name and its 11-character signature hash.
+- Whether to add *"For your security, do not share this code."*
+- **Code expires after**: 1 to 90 minutes, shown under the code. Leave it empty for no expiry line.
+
+![OTP template form](/images/whatsapp/template-otp.png)
+
+<Note>
+OTP templates can be created and approved here. Sending them with a code filled in from your processes isn't available yet; contact support@uservox.ai if you need it.
+</Note>
 
 ---
 

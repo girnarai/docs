@@ -1,0 +1,108 @@
+---
+title: "WhatsApp Inbox"
+description: "Read and answer customer chats as a team: take over from the bot, reply with text, quick replies, files and templates, assign chats and close them with an outcome."
+---
+
+## Overview
+
+The **Inbox** is where your team answers customers on WhatsApp. A chat comes to the Inbox when:
+
+- the **bot hands it over**, for example because the customer asks for a person (see [Hand a chat to your team](/whatsapp/whatsapp-agent#hand-a-chat-to-your-team));
+- a customer **replies to a campaign** that sends replies to the team (see [Campaigns](/whatsapp/campaigns));
+- an agent **takes over** a chat the bot is answering.
+
+Open [**WhatsApp → Inbox**](https://app.uservox.ai/whatsapp/inbox). New messages appear on their own, without refreshing the page.
+
+![WhatsApp Inbox with a chat open](/images/whatsapp/inbox-chat.png)
+
+<Note>
+The Inbox needs a connected WhatsApp Business Account. See [Connect your WhatsApp Business Account](/whatsapp/connect-whatsapp).
+</Note>
+
+---
+
+## Find a chat
+
+The list on the left shows one row per customer, newest first. Each row shows the last message, the chat's status and who it's assigned to. A green number shows unread messages.
+
+| Filter | Shows |
+| :--- | :--- |
+| **My chats** | Open and waiting chats assigned to you. |
+| **Queue** | Chats handed over to the team that nobody has picked up yet. |
+| **Unread** | Chats with messages nobody has read. |
+| **All** | Every chat you can see. |
+
+You can also search by **name or number**, and filter by status.
+
+| Status | Meaning |
+| :--- | :--- |
+| **Bot** | The bot is answering. |
+| **Open** | A person owns the chat. The bot stays silent. |
+| **Waiting** | A person owns the chat and is waiting for the customer. |
+| **Closed** | The chat was closed with an outcome. |
+
+**Agents** see chats assigned to them and chats nobody owns yet. **Managers** see every chat. See [WhatsApp users and access](/whatsapp/users-and-access).
+
+---
+
+## Your status: Online, Away or Offline
+
+Set your status at the top right of the Inbox. New chats are given only to agents who are **Online**, and only while their Inbox page is open. Choose **Away** when you step out, so new chats go to someone else. See [Auto-assign](/whatsapp/team#auto-assign).
+
+---
+
+## Reply to a customer
+
+Type in the box at the bottom and click **Send**, or press **Enter**. Press **Shift + Enter** for a new line.
+
+- **Quick replies:** pick a ready answer, such as your timings or address. It fills the box, so you can change it before sending. Managers set these up under [Team](/whatsapp/team#quick-replies).
+- **Attach:** send a photo (JPG or PNG), a video (MP4) or a PDF.
+- **Template:** send an approved template (see below).
+
+![Quick replies menu in a chat](/images/whatsapp/inbox-quick-replies.png)
+
+<Note>
+WhatsApp allows free text only within **24 hours** of the customer's last message. After that the box shows **The 24-hour window is closed**: send a template to restart the chat. You can't message a customer who opted out of all WhatsApp messages.
+</Note>
+
+---
+
+## Send a template
+
+Click **Template** and pick an approved template. Fill in a value for each `{{1}}`, `{{2}}`…, then click **Send**.
+
+If the template has a **photo, video or PDF** at the top, choose the file to send with it. For example, attach a service quote to a quote template. The file shows in the chat with the message.
+
+<img src="/images/whatsapp/inbox-send-template.png" alt="Send a template with a PDF attached" width="430" style={{ display: "block", margin: "0 auto" }} />
+
+![The PDF in the chat](/images/whatsapp/inbox-chat-file.png)
+
+Templates with a location at the top can't be sent from the Inbox.
+
+---
+
+## Take over from the bot
+
+Open a chat with the **Bot** status and click **Take over from bot**, or just send a message. The chat is assigned to you and the bot stops replying.
+
+![A chat the bot is answering](/images/whatsapp/inbox-bot-chat.png)
+
+---
+
+## Assign a chat
+
+Use the assignee list at the top of a chat to give it to another agent, or set it back to **Unassigned** so it returns to the **Queue**. A handed-over chat shows the reason under the customer's name, for example *Handed over: Wants to discuss the on-road price*.
+
+![An unassigned chat in the queue](/images/whatsapp/inbox-queue-chat.png)
+
+Click **Mark waiting** while you wait for the customer, and **Reopen** to make the chat open again.
+
+---
+
+## Close a chat
+
+When you're done, click **Close chat**. Pick an **outcome** from your process's list and add a summary if you like. The outcome is saved on the lead, the same as a call outcome, and moves the lead on in its process.
+
+<img src="/images/whatsapp/inbox-close-chat.png" alt="Close a chat with an outcome" width="430" style={{ display: "block", margin: "0 auto" }} />
+
+After a chat is closed, the customer's next message starts a new chat, which the bot answers.

@@ -1,0 +1,108 @@
+---
+title: "WhatsApp campaigns"
+description: "Send an approved template to an uploaded list, add timed follow-ups for people who don't reply, send yourself a test first and see the results."
+---
+
+## Overview
+
+A **campaign** sends one approved template to many customers at once, for example a service offer, an insurance renewal reminder or a test-drive invite.
+
+- You upload a list of numbers. **Every number becomes a lead** in a process you choose, just like a call upload, so each customer keeps one history.
+- **Replies** go to your team in the [Inbox](/whatsapp/inbox), or to a WhatsApp agent (bot).
+- **Follow-ups** can remind people who haven't replied, a few days later.
+
+Open [**WhatsApp → Campaigns**](https://app.uservox.ai/whatsapp/campaigns).
+
+![Campaigns list](/images/whatsapp/campaigns-list.png)
+
+Each row shows the template, the status (**scheduled**, **running**, **done** or **cancelled**), when it starts, and how many numbers were sent and not sent. **+ 1 follow-up(s)** under the template means the campaign has follow-ups.
+
+<Note>
+Only **managers** (project admins) can create, test and stop campaigns. Everyone with WhatsApp access can see them and their results.
+</Note>
+
+---
+
+## Create a campaign
+
+Click **New campaign**. The form has five steps.
+
+### 1. Name, template and process
+
+1. Give the campaign a **name**, e.g. *Year-end service offer*.
+2. Pick an **approved template**. Its text appears below so you can check it. One-time password (Authentication) templates aren't listed.
+3. If the template has a **photo, video or PDF** at the top, choose the file. Everyone gets the same file.
+4. Pick the **process** the numbers join. The new leads are only used for reporting and the WhatsApp number; the process doesn't call them.
+
+![Step 1: name, template and process](/images/whatsapp/campaign-step1.png)
+
+### 2. Upload the list
+
+Upload a **CSV file** with a header row, up to 10,000 rows. Pick the **phone** column and, if you have one, the **name** column. Other columns, such as the car model, can fill in the template's values in the next step.
+
+Repeated numbers are sent once. Numbers shorter than 10 digits are skipped.
+
+![Step 2: upload the list](/images/whatsapp/campaign-step2.png)
+
+### 3. Fill in the values
+
+For each `{{1}}`, `{{2}}`… in the template, pick a **column** from your file, or **Same text for everyone** and type it. A preview shows the first row's message.
+
+![Step 3: values from the file](/images/whatsapp/campaign-step3.png)
+
+### 4. Follow-ups (optional)
+
+Follow-ups turn the campaign into a **sequence**. Click **Add a follow-up**, choose how many **days** to wait (1 to 30), pick a template and fill in its values. You can add up to **3** follow-ups.
+
+- Each follow-up goes the chosen number of days after the **previous** message.
+- It goes **only to people who haven't replied**. As soon as someone replies, their sequence stops.
+- A follow-up is never sent twice to the same person.
+
+![Step 4: a follow-up after 3 days](/images/whatsapp/campaign-step4-followups.png)
+
+### 5. Replies, timing and a test
+
+- **Replies go to:** the **Team inbox** (the chat lands in the Inbox **Queue**, or with an online agent if [auto-assign](/whatsapp/team#auto-assign) is on), or **a WhatsApp agent** that answers by itself.
+- **When:** **Send now**, or **Schedule** a date and time (IST).
+- **Send a test first:** enter your own WhatsApp number and click **Send test**. You get the message with the first row's values, so you can see exactly what customers will get.
+
+Check the summary at the bottom, then click **Start campaign** (or **Schedule campaign**).
+
+![Step 5: test send and start](/images/whatsapp/campaign-step5-test-send.png)
+
+Numbers that opted out of WhatsApp messages are skipped, and your project's sending limits apply as for every WhatsApp message.
+
+---
+
+## Sequences
+
+Click **Sequences** above the list to see only campaigns with follow-ups.
+
+![Sequences view](/images/whatsapp/campaigns-sequences.png)
+
+---
+
+## See the results
+
+Click a campaign to open its report.
+
+![Campaign report with follow-ups](/images/whatsapp/campaign-report.png)
+
+| Box | Meaning |
+| :--- | :--- |
+| **Sent** | Messages WhatsApp accepted. |
+| **Delivered** | Messages that reached the customer's phone. |
+| **Read** | Messages the customer opened (only if they have read receipts on). |
+| **Replied** | Customers who replied. |
+| **Failed** | Messages WhatsApp couldn't deliver. |
+| **Not sent (blocked)** | Messages Uservox didn't send, for example because the customer opted out or a sending limit was reached. |
+
+**Why numbers were not sent** lists the reasons, for example *This number is not on WhatsApp*. Click **See messages** to open each message in [Messages](/whatsapp/settings-and-messages#messages).
+
+For a sequence, **Follow-ups** shows each step: how many people are **waiting** for it, how many got it (**Sent**), how many were **stopped** because they replied, and how many couldn't be sent.
+
+---
+
+## Stop a campaign
+
+Click **Stop** on a scheduled or running campaign and confirm. Numbers not sent yet won't be sent, and no more follow-ups go out.

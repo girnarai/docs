@@ -200,3 +200,26 @@ Once your agent is live, you can revisit any tab to make changes:
 - Rerun tests using the Try simulator.
 
 Changes take effect immediately after saving, allowing for continuous iteration and improvement.
+
+---
+
+## 9. Call Length Limit and Incoming Calls
+
+Two optional settings control how long an agent can stay on a call, and whether it takes incoming calls. Both are off by default. There is no field for them on the agent page yet, so ask your Uservox contact to set them.
+
+| Setting            | What it does                                                               |
+| :----------------- | :------------------------------------------------------------------------- |
+| `maxCallSeconds`   | Ends the call once it reaches this many seconds, whatever is being said.   |
+| `incomingDisabled` | When `true`, the agent takes no incoming calls. Outgoing calls still work. |
+
+### Maximum call length
+
+Use this to hold calls to a set number of [pulses](/essentials/pulses). For example, `55` is meant to keep every call within one pulse.
+
+- The call is cut without a closing line, so write the prompt to reach the important points early.
+- The limit does not pause for a transfer to a person. Don't use it on an agent that transfers calls.
+- Your telephony provider times the call itself, and its figure can differ by a second or two. Leave a few seconds of margin below the minute mark.
+
+### Turning off incoming calls
+
+An incoming call is dropped with no greeting, and nothing is recorded on a lead. Your telephony provider may still count the call as answered and charge for it. To avoid that charge, also block incoming calls to the number in your provider's portal, if it offers this.

@@ -1,0 +1,40 @@
+---
+title: "Facebook Ads troubleshooting"
+description: "Why a Page, a pixel or a form can be missing, why leads arrive in Meta but not in Uservox, and what to send support."
+---
+
+## The Page, ad account or pixel is missing in the dialog
+
+- The asset belongs to a different business than the one selected in the dialog.
+- The asset is owned by a personal Facebook account rather than the business. Business-owned assets only.
+- You do not have full control of the business, so Meta does not show its assets to you.
+
+Fix: have a business admin add you, or move the asset into the business, then click **Reconnect**.
+
+## The form is not listed under Lead forms
+
+- The form lives on a different Page than the one granted.
+- The Page grant was removed, so the app can no longer read the Page's forms.
+
+Fix: **Reconnect** and keep the Page ticked. The forms list refreshes from Meta.
+
+## Leads arrive in Meta but never in Uservox
+
+1. Check the Page is subscribed: re-save the form mapping on the Facebook Ads tab.
+2. Check the form is mapped to a process, not only listed.
+3. Check the lead event in the project: a lead rejected for an invalid phone number is recorded with
+   that reason, and no call is made.
+
+## The lead was created but no call happened
+
+- The process may not be active.
+- The number may already have been called recently; repeat calls to the same number for the same
+  project are suppressed for a week by default.
+- A lead whose phone number is outside the accepted format for the project's country is not dialled.
+
+## What to send to support
+
+Include the Page name, the form name, the approximate time of the submission, and the phone number of
+the lead. With those four, the lead event can be found in one query.
+
+Write to [support@uservox.ai](mailto:support@uservox.ai).

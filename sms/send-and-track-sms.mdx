@@ -1,0 +1,94 @@
+---
+title: "Send and track SMS"
+description: "Send an SMS from a process step, check whether it was delivered, fix failed messages, and manage opt-outs."
+---
+
+## Overview
+
+Once [SMS is set up](/sms/set-up-sms), add a **Send SMS** step to a process. Every lead that reaches the step gets the message, and Uservox shows whether it was delivered.
+
+---
+
+## Send SMS from a process
+
+1. Open your process and add a **Send SMS** step where the message should go out.
+2. Choose the **template**. Only active templates are listed.
+3. For each variable, enter the lead field that fills it, for example `{{name}}`.
+4. Set the step's **Next** step. The lead moves there after the SMS is sent.
+
+The step follows the process's calling window, so an SMS that comes up outside those hours waits until the window opens. **Promotional** templates are also limited to 9:00 to 21:00 IST.
+
+<Note>
+A process can't branch on whether an SMS was delivered. Use the step's **Next** step to move the lead on.
+</Note>
+
+See [Process actions](/guides/process/process-actions#send-sms) for the step's fields.
+
+---
+
+## See what was sent
+
+- **For one lead:** the SMS appears on the lead's timeline with its template name and status. Click **View SMS** to see the message and its status.
+- **For the whole project:** open [**SMS → Messages**](https://app.uservox.ai/sms/messages). Filter by status, template, phone or lead, and click a row to open the message.
+- **For totals:** open [**SMS → Analytics**](https://app.uservox.ai/sms/analytics). See [Check your results](#check-your-results).
+
+<img src="/images/sms/message-delivered.png" alt="A delivered SMS" width="430" style={{ display: "block", margin: "0 auto" }} />
+
+| Status | Meaning |
+| :--- | :--- |
+| **Queued** | Uservox is about to send it. |
+| **Submitted** | The carrier accepted it. Uservox is waiting for the delivery report. |
+| **Delivered** | It reached the phone. |
+| **Failed** | It couldn't be sent, or the carrier rejected it. The reason is shown. |
+| **Blocked** | Uservox didn't send it. The reason is shown. |
+
+---
+
+## Check your results
+
+[**SMS → Analytics**](https://app.uservox.ai/sms/analytics) shows how your SMS were delivered. Choose the dates and, if you like, one process.
+
+![SMS analytics](/images/sms/analytics.png)
+
+- **Overview:** how many SMS were sent, delivered and failed. **No report yet** means the carrier hasn't confirmed delivery. **Never sent** counts blocked messages, with the reason for each.
+- **SMS per day:** the same numbers for each day.
+- **By template:** the results of each template.
+- **What went wrong:** why messages failed or were blocked, and how to fix it.
+
+Click **Export CSV** to download the report.
+
+---
+
+## If a message is not delivered
+
+Open it in **SMS → Messages**. The reason is shown at the top.
+
+| What you see | What to do |
+| :--- | :--- |
+| **Blocked:** the number is in Opt-outs | Leave it, unless the customer has agreed to get SMS again. |
+| **Blocked:** a template value was empty | Fill in the lead's data, or fix the variable in the process step. |
+| **Blocked:** a value is over 30 characters, or has `.` or `/` in a text variable | Shorten or reformat the value. See [Rules for values](/sms/set-up-sms#rules-for-values). |
+| **Blocked:** promotional SMS only go out 9:00–21:00 IST | Send it again within those hours. |
+| **Failed** with a DLT code | Follow the fix shown with the reason. The usual causes are text that doesn't match DLT, a sender ID that isn't linked to the template, or [Uservox not being linked](/sms/set-up-sms#step-2-link-uservox-on-your-dlt-portal) on your DLT portal. |
+| **Failed:** Rejected or Undeliverable | Check that the number is a working Indian mobile number. |
+
+If it still fails, write to support@uservox.ai with the template name and a screenshot of the message.
+
+---
+
+## Opt-outs
+
+Uservox doesn't receive replies to SMS. When a customer asks you to stop, add their number yourself:
+
+1. Open **SMS → Opt-outs**.
+2. Enter the mobile number and, if you like, a reason.
+3. Click **Add**.
+
+Later SMS from this project to that number are blocked. To allow them again, click **Remove**.
+
+---
+
+## Related
+
+- [Set up SMS](/sms/set-up-sms)
+- [Process actions](/guides/process/process-actions)

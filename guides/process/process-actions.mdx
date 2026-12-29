@@ -110,14 +110,14 @@ WhatsApp only allows free text within 24 hours of the customer's last message. O
 
 ### Send SMS
 
-Sends a saved SMS template through the provider set up under **SMS → Settings**.
+Sends a saved SMS template through the provider set up under **SMS → Settings**. See [Set up SMS](/sms/set-up-sms).
 
 | Field | Meaning | Example |
 |---|---|---|
 | Template | The registered template. | |
 | Variables | A value for each template variable. | `{ "name": "{{name}}", "amount": "{{emi_amount}}" }` |
 
-Promotional templates are sent only between 9:00 and 21:00 IST. If a send is skipped (missing values, opt-out, or outside those hours), the lead gets `learnedData.smsSendSkipped` set to the reason.
+Promotional templates are sent only between 9:00 and 21:00 IST. If a send is skipped (missing or invalid values, opt-out, or outside those hours), the lead gets `learnedData.smsSendSkipped` set to the reason.
 
 ### Send Email
 

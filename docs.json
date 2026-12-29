@@ -169,6 +169,13 @@
               "whatsapp/users-and-access",
               "whatsapp/whatsapp-agent"
             ]
+          },
+          {
+            "group": "SMS",
+            "pages": [
+              "sms/set-up-sms",
+              "sms/send-and-track-sms"
+            ]
           }
         ]
       },

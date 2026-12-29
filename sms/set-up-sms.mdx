@@ -1,0 +1,139 @@
+---
+title: "Set up SMS"
+description: "Link your DLT account to Uservox, add your sender ID and approved templates, and send a test SMS."
+---
+
+## Overview
+
+Uservox can send SMS to your leads in India from a step in your process. Messages go out under **your own sender ID**, using message templates approved on your **DLT portal**.
+
+You set this up once per project:
+
+1. [Get your DLT details](#step-1-get-your-dlt-details)
+2. [Link Uservox on your DLT portal](#step-2-link-uservox-on-your-dlt-portal)
+3. [Enter your details in Uservox](#step-3-enter-your-details-in-uservox)
+4. [Add a template](#step-4-add-a-template)
+5. [Send a test](#step-5-send-a-test)
+
+---
+
+## Before you start
+
+- **SMS is turned on for your project.** If you don't see **SMS** in the left menu, write to support@uservox.ai with your project name.
+- **You are a project admin** in Uservox. Other members can view the SMS pages but can't change anything.
+- **You can log in to your DLT portal**, the telecom operator's website where your company is registered to send business SMS.
+
+---
+
+## Step 1: Get your DLT details
+
+Indian rules require three things from your DLT portal for every business SMS. Uservox can't send without them.
+
+| Detail | What it is |
+| :--- | :--- |
+| **PE ID** (Principal Entity ID) | Your company's DLT registration number. |
+| **Sender ID** (header) | The short name customers see as the sender: 3 to 8 letters, or 6 digits. It must be active on DLT. |
+| **DLT template ID** | A long number, one for each approved message. |
+
+---
+
+## Step 2: Link Uservox on your DLT portal
+
+This lets us deliver SMS for your company. You do it once.
+
+<Note>
+On DLT, Uservox is registered under our company name, **Girnar AI Innovations Lab Pvt Ltd**. That is the name you will see on your DLT portal, not "Uservox".
+</Note>
+
+1. In Uservox, open [**SMS → Settings**](https://app.uservox.ai/sms/settings) and find **Link your DLT account to Uservox**.
+2. Click **Copy** next to **Our telemarketer ID**.
+3. On your DLT portal, open **PE-TM Binding** and click **Create New Chain**. The names can differ between operators.
+4. Paste the ID as the **TM ID**. Check that the TM name shows **Girnar AI Innovations Lab Pvt Ltd**, then submit.
+5. Tell your Uservox contact, or write to support@uservox.ai. We approve the request from our side.
+6. Open the chain on your DLT portal again and give the final approval. It is ready when the status is **Approved by PE**.
+
+![Link your DLT account to Uservox](/images/sms/link-dlt.png)
+
+---
+
+## Step 3: Enter your details in Uservox
+
+On the same **Settings** page, fill in **Your DLT details**:
+
+| Field | What to enter |
+| :--- | :--- |
+| **PE ID** | Your PE ID from the DLT portal. |
+| **Sender IDs** | One or more sender IDs, separated by commas. |
+| **Default sender ID** | Filled in for you on new templates. |
+| **Default category** | Filled in for you on new templates. |
+
+Click **Save**, and check that **Sending** is **On**.
+
+![SMS settings](/images/sms/settings.png)
+
+---
+
+## Step 4: Add a template
+
+Add each message after it is approved on your DLT portal. Open [**SMS → Templates**](https://app.uservox.ai/sms/templates) and click **New template**.
+
+![New SMS template](/images/sms/new-template.png)
+
+| Field | What to enter |
+| :--- | :--- |
+| **Name** | A short name such as `emi_reminder`. You pick the template by this name later, and it can't be changed. |
+| **DLT template ID** | The template's ID from the DLT portal. |
+| **Category** | **Promotional**, **Transactional** or **OTP**, as registered. |
+| **Content type** | **Text** for English, **Unicode** for Hindi and other languages. |
+| **Sender ID** | The sender ID linked to this template on DLT. |
+| **Approved text** | The exact text from DLT, with `{#var#}` wherever a value goes. |
+| **Variables** | A name and type (**Text**, **Number** or **Link**) for each `{#var#}`, in order. |
+
+Click **Save template**.
+
+<Warning>
+The text must match DLT exactly, including spaces and punctuation. If it doesn't, the message fails.
+</Warning>
+
+### Find and manage your templates
+
+The **Templates** page shows each message as your customers see it, how many were sent and delivered, and which processes use it.
+
+![SMS templates](/images/sms/templates.png)
+
+- **Find a template:** search by name, message or DLT ID, or filter by status, category, content type, sender ID or process.
+- **Switch the view:** choose **Cards** or **List**, and pick the period for the delivery numbers.
+- **Preview a template:** click it to see the message and its details.
+- **Change a template:** open its **⋮** menu to **Edit**, **Turn off** or **Delete** it. A template that is turned off can't be sent.
+
+<Warning>
+**Edit** changes only the copy in Uservox, not your DLT portal. The two must stay the same, or messages fail. If you rename a variable, also set its value in every **Send SMS** step that uses the template. Until you do, those messages are blocked.
+</Warning>
+
+### Rules for values
+
+- Each value can have up to 30 characters and can't be empty.
+- A **Text** value can't contain `.` or `/`. Write dates as `5 Jan 2027`, not `05/01/2027`.
+- Use **Number** for amounts. It accepts digits and one decimal point, but no commas.
+
+### No approved template yet?
+
+Click **Help me build a template**. Write your message and mark the parts that change, and Uservox gives you the text to register on your DLT portal. Approval usually takes about 24 hours. Then add it with **New template**.
+
+---
+
+## Step 5: Send a test
+
+1. In **SMS → Templates**, open the template's **⋮** menu and click **Send test**.
+2. Enter your own mobile number and a value for each variable.
+3. Check the message, then click **Send test**.
+
+<img src="/images/sms/send-test.png" alt="Send a test SMS" width="430" style={{ display: "block", margin: "0 auto" }} />
+
+Open [**SMS → Messages**](https://app.uservox.ai/sms/messages) to follow it. It should move from **Submitted** to **Delivered** within a minute or two. If it doesn't, see [If a message is not delivered](/sms/send-and-track-sms#if-a-message-is-not-delivered).
+
+---
+
+## Next step
+
+[Send SMS from a process](/sms/send-and-track-sms), so that your leads get the message automatically.

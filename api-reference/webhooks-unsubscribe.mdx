@@ -1,0 +1,90 @@
+---
+title: "Unsubscribe Webhook"
+api: "DELETE /webhooks/unsubscribe/{id}"
+description: "Remove a webhook subscription of the project of your API token, by subscription id or by callback URL. Idempotent."
+---
+
+Removes webhook subscriptions owned by the token's project. Both forms are supported:
+
+| Form | Path / query | Removes |
+|---|---|---|
+| By id | `DELETE /webhooks/unsubscribe/{id}` | That one subscription, if it belongs to the token's project |
+| By URL | `DELETE /webhooks/unsubscribe?url=<url>` | Every subscription of the project with that URL |
+
+If a path id and `?url=` are both present, the path id wins and only that subscription is considered. Unsubscribe is idempotent: it returns `200` with `deleted: 0` when nothing matched, so retries from integration platforms are safe.
+
+## Path Parameters
+
+<ParamField path="id" type="string">
+  Subscription id returned by [Subscribe Webhook](/api-reference/webhooks-subscribe). Must be a MongoDB ObjectId, otherwise `400`.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="url" type="string">
+  Callback URL to remove. Required on `DELETE /webhooks/unsubscribe` when no id is given. Only subscriptions of the token's project with this exact URL are deleted.
+</ParamField>
+
+## Response
+
+<ResponseField name="success" type="boolean">Always `true`</ResponseField>
+<ResponseField name="deleted" type="number">Number of subscriptions removed (`0` if none matched, including when the id belongs to another project)</ResponseField>
+
+## Example
+
+<CodeGroup>
+```bash cURL (by id)
+curl -X DELETE https://crm.uservox.ai/api/v1/webhooks/unsubscribe/64b000000000000000000111 \
+  -H "Authorization: Bearer <your-project-api-key>"
+```
+
+```bash cURL (by url)
+curl -X DELETE "https://crm.uservox.ai/api/v1/webhooks/unsubscribe?url=https%3A%2F%2Fn8n.example.com%2Fwebhook%2Fuservox-call-completed" \
+  -H "Authorization: Bearer <your-project-api-key>"
+```
+
+```json Response
+{
+  "success": true,
+  "deleted": 1
+}
+```
+</CodeGroup>
+
+## Error Responses
+
+<ResponseExample>
+
+```json 400 Bad Request
+{
+  "success": false,
+  "error": "id must be a valid id"
+}
+```
+
+```json 400 Bad Request
+{
+  "success": false,
+  "error": "id or url is required"
+}
+```
+
+```json 401 Unauthorized
+{
+  "error": "Invalid API key"
+}
+```
+
+```json 403 Forbidden
+{
+  "success": false,
+  "error": "A project API key is required"
+}
+```
+
+</ResponseExample>
+
+## Notes
+
+- The internal server token returns `403`; unsubscribe requires a project token.
+- Deleting is scoped to the token's project. An id from another project returns `deleted: 0` and leaves that project's subscription untouched.

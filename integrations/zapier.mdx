@@ -1,0 +1,35 @@
+---
+title: "Zapier"
+description: "Connect UserVox to Zapier with a project token: create and update leads, find a lead, and start Zaps when a call completes."
+---
+
+The UserVox Zapier app connects to your project with a project API token. It exposes actions for leads, a search for an existing lead, and an instant trigger for completed calls.
+
+## Connect your account
+
+1. In UserVox open **Project → Settings → API** and copy a project API token.
+2. In Zapier add a **UserVox** connection and paste the token.
+3. Zapier tests the connection with `GET /project` and shows the project the token belongs to.
+
+## Actions and search
+
+| Type | Name | API call | Notes |
+| --- | --- | --- | --- |
+| Action | Create lead | `POST /leads/initiate` | Pick the process; name and phone are required, other lead fields are optional. |
+| Action | Update lead | `POST /leads/update` | Identify the lead by Lead ID, or by Reference ID together with its Process. Asynchronous; returns an `updateId`. |
+| Search | Find lead | `GET /leads/get` | Identify the lead by Lead ID, or by Reference ID together with its Process; optionally mask the phone number. |
+
+The process picker is filled from `GET /processes` (id, title and project id only).
+
+## Trigger: Call completed
+
+Add **UserVox** as the trigger of a Zap and choose **Call completed**. The trigger manages its callback URL through `POST /webhooks/subscribe` and `DELETE /webhooks/unsubscribe/{id}`. Filter by process if you only want calls from one Process.
+
+The trigger output includes `activityId`, `leadId`, `projectId`, `processId`, `referenceId`, `phone`, `leadData`, `outcome`, `outcomeType`, `summary`, `callStatus`, `connectedStatus`, `collectedData`, `leadDisposition`, `leadSummary`, `leadConnectedStatus` and `timestamp`. Only calls that were placed and analysed are emitted. Retry attempts of one delivery keep the same `activityId`; delivery is at-most-once (up to 3 attempts, then no later redelivery). Deduplicate on `activityId` if your Zap steps need idempotency.
+
+## Caveats
+
+- **Update lead is asynchronous.** The `updateId` in the response identifies the queued operation.
+- More than 5 identical Create lead requests for the same phone and process within 60 seconds return `429` and blocks new lead intake for the project for 60 minutes (some projects are exempt).
+
+Need help? Write to support@uservox.ai.

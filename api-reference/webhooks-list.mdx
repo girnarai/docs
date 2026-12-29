@@ -1,0 +1,71 @@
+---
+title: "List Webhook Subscriptions"
+api: "GET /webhooks/subscriptions"
+description: "List the webhook subscriptions of the project of your API token. Secrets are never returned."
+---
+
+Lists every webhook subscription of the token's project, newest first. Use it to find a subscription id or to check whether a URL is already registered (for example when a platform's `checkExists` runs). The signing secret is never included in this response.
+
+## Response
+
+<ResponseField name="success" type="boolean">Always `true`</ResponseField>
+
+<ResponseField name="subscriptions" type="array">
+  Subscriptions of the project, newest first
+
+  <Expandable title="Subscription object">
+    <ResponseField name="id" type="string">Subscription id</ResponseField>
+    <ResponseField name="event" type="string">Subscribed event</ResponseField>
+    <ResponseField name="url" type="string">Callback URL</ResponseField>
+    <ResponseField name="processId" type="string">Process filter, or `null` for all processes</ResponseField>
+    <ResponseField name="createdAt" type="string">ISO 8601 creation time</ResponseField>
+    <ResponseField name="active" type="boolean">Whether deliveries are enabled</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="count" type="number">Number of subscriptions returned</ResponseField>
+
+## Example
+
+<CodeGroup>
+```bash cURL
+curl https://crm.uservox.ai/api/v1/webhooks/subscriptions \
+  -H "Authorization: Bearer <your-project-api-key>"
+```
+
+```json Response
+{
+  "success": true,
+  "subscriptions": [
+    {
+      "id": "64b000000000000000000111",
+      "event": "call.completed",
+      "url": "https://n8n.example.com/webhook/uservox-call-completed",
+      "processId": null,
+      "createdAt": "2026-12-28T10:15:00.000Z",
+      "active": true
+    }
+  ],
+  "count": 1
+}
+```
+</CodeGroup>
+
+## Error Responses
+
+<ResponseExample>
+
+```json 401 Unauthorized
+{
+  "error": "Invalid API key"
+}
+```
+
+```json 403 Forbidden
+{
+  "success": false,
+  "error": "A project API key is required"
+}
+```
+
+</ResponseExample>

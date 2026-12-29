@@ -1,0 +1,47 @@
+---
+title: "Integrations overview"
+description: "Connect UserVox to n8n or Zapier: create and update leads for AI calls, look up leads, and trigger workflows when a call completes."
+---
+
+UserVox works inside n8n and Zapier through the public API and project-level webhook subscriptions. The same four building blocks are available on both platforms:
+
+| Action | What it does | API |
+| --- | --- | --- |
+| Create lead | Creates a lead and queues (or immediately starts) its AI calling process | `POST /leads/initiate` |
+| Update lead | Edits metadata, renames the lead or moves it to a state | `POST /leads/update` |
+| Get lead | Returns the lead with its activities, optionally with a masked phone number | `GET /leads/get` |
+| Trigger: Call completed | Starts a workflow when a call finishes, with the outcome, summary and collected data | `POST /webhooks/subscribe` |
+
+<CardGroup cols={2}>
+  <Card title="n8n" icon="diagram-project" href="/integrations/n8n">
+    Community node `n8n-nodes-uservox` with actions and a `call.completed` trigger
+  </Card>
+  <Card title="Zapier" icon="bolt" href="/integrations/zapier">
+    UserVox actions, search and a call-completed trigger for Zaps
+  </Card>
+</CardGroup>
+
+<Note>
+  The UserVox n8n community node is available now (self-hosted n8n until it is verified for n8n Cloud). The UserVox Zapier app is available in Zapier; connect it with your project token and use the actions, search and call-completed trigger described in the [Zapier setup guide](/integrations/zapier).
+</Note>
+
+## Before you start
+
+1. **Create a project API token.** In the UserVox console open **Project → Settings → API** and copy a project API token. Test it with [Get Project (Token Check)](/api-reference/get-project); a valid token returns `projectId` and `title`. The internal server token is not a project token and returns `403`.
+2. **Pick a process.** Processes are listed with [List Processes](/api-reference/list-processes): `GET /processes` returns `_id`, `title` and `projectId` for every process in the token's project.
+3. **Send a lead.** Each Create lead action calls [Initiate Lead](/api-reference/initiate-lead). A name and phone number are required; other fields are optional.
+4. **Receive the call result.** On activation, the platform trigger registers its callback URL with [Subscribe Webhook](/api-reference/webhooks-subscribe) and removes it on deactivation with [Unsubscribe Webhook](/api-reference/webhooks-unsubscribe). Completed calls deliver the [Call Completed Webhook](/api-reference/call-completed-webhook) payload.
+
+## What you get on `call.completed`
+
+One event per finished call, with `outcome`, `outcomeType`, `summary`, `callStatus`, `connectedStatus`, `collectedData`, lead identifiers and `timestamp`. Retry attempts of one delivery keep the same `activityId` so downstream steps can deduplicate. Delivery is at-most-once per subscription: up to 3 attempts inside the dispatcher, then no later redelivery. Only calls that were placed and analysed are emitted: skipped dials, blocked numbers and failed dial attempts do not produce an event.
+
+The payload is signed with `X-Vox-Signature` (HMAC-SHA256 of `<X-Vox-Timestamp>.<raw body>` using the subscription secret returned once on subscription creation). See [Call Completed Webhook](/api-reference/call-completed-webhook) for the field list, signature examples and retry rules.
+
+## Limits and caveats
+
+- **Update lead is asynchronous.** It returns an `updateId` that identifies the queued operation.
+- **Duplicate detection on create.** More than 5 identical `Create lead` submissions for the same phone and process within 60 seconds return `429` and block new lead intake for the project for 60 minutes (some projects are exempt).
+- **Idempotency.** Deduplicate on `activityId` if your downstream steps have no idempotency of their own.
+
+Questions about using UserVox with an automation platform: support@uservox.ai.

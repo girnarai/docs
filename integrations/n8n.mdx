@@ -1,0 +1,53 @@
+---
+title: "n8n"
+description: "Install the UserVox community node in n8n, connect a project token, create leads, and trigger workflows when a call completes."
+---
+
+The `n8n-nodes-uservox` community node adds a **UserVox** action node and a **UserVox Trigger** node to n8n. It has no runtime dependencies and needs n8n 2.46.1 or later.
+
+## Install
+
+1. In self-hosted n8n open **Settings → Community Nodes**.
+2. Enter `n8n-nodes-uservox` and install it.
+3. Add the **UserVox** or **UserVox Trigger** node to a workflow.
+
+<Note>
+n8n Cloud only installs verified community nodes. Until the package is verified, install it on self-hosted n8n or use the [API reference](/api-reference/introduction) with an HTTP step.
+</Note>
+
+Source and example workflow: [github.com/girnarai/n8n-nodes-uservox](https://github.com/girnarai/n8n-nodes-uservox).
+
+## Connect a credential
+
+1. Create a **UserVox API** credential.
+2. Set **API Key** to your project API token (sent as `Authorization: Bearer <token>`).
+3. Keep **Base URL** as `https://crm.uservox.ai/api/v1` unless you use a dedicated host.
+4. Save. n8n tests the credential with `GET /project` and shows the project it belongs to.
+
+## UserVox node (actions)
+
+| Operation | API call | Notes |
+| --- | --- | --- |
+| Create | `POST /leads/initiate` | Choose a Process from the dropdown, enter name and phone. Additional lead fields are in Additional Fields. |
+| Update | `POST /leads/update` | Identify the lead by Lead ID, or by Reference ID together with its Process. Asynchronous; returns an `updateId`. |
+| Get | `GET /leads/get` | Identify the lead by Lead ID, or by Reference ID together with its Process. Optionally mask the phone number. |
+
+The Process dropdown is filled from `GET /processes`, which returns only id, title and project id.
+
+## UserVox Trigger (`call.completed`)
+
+Add **UserVox Trigger**, choose the `call.completed` event and optionally limit it to one Process. When the workflow is activated, the node registers its own n8n webhook URL with `POST /webhooks/subscribe`; when it is deactivated it calls `DELETE /webhooks/unsubscribe/{id}`. You do not need to configure a callback on the Process.
+
+Each event carries `event`, `activityId`, `leadId`, `projectId`, `processId`, `referenceId`, `phone`, `leadData`, `outcome`, `outcomeType`, `summary`, `callStatus`, `connectedStatus`, `collectedData`, `leadDisposition`, `leadSummary`, `leadConnectedStatus` and `timestamp`. See [Call Completed Webhook](/api-reference/call-completed-webhook) for the exact payload and signature headers.
+
+## Example workflow
+
+**UserVox Trigger** → **UserVox** (Get, by Reference ID) → **Set** node using `{{ $json.outcome }}` and `{{ $json.summary }}` from the trigger output. An importable JSON example is in the package README.
+
+## Caveats
+
+- **Update is asynchronous**; the returned `updateId` identifies the queued operation.
+- The trigger emits one event per call activity. Retry attempts of one delivery keep the same `activityId` and `X-Vox-Delivery`; delivery is at-most-once (up to 3 attempts, then no later redelivery), so deduplicate on `activityId` if your downstream has no idempotency.
+- `POST /leads/initiate` enforces duplicate detection: more than 5 identical submissions for the same phone and process within 60 seconds return `429` and blocks new lead intake for the project for 60 minutes (some projects are exempt).
+
+Support: support@uservox.ai.

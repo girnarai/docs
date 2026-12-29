@@ -1,0 +1,114 @@
+---
+title: "Subscribe Webhook"
+api: "POST /webhooks/subscribe"
+description: "Register a callback URL in the project of your API token to receive call.completed events. Idempotent per project, url, event and process."
+---
+
+Registers a URL that Uservox calls when an event happens in the token's project. This is how integration platforms (n8n, Zapier) set up the "call completed" trigger without configuring callbacks on each Process. The subscription is stored per project, is idempotent, and is scoped by the token: one project can never see or change another project's subscriptions.
+
+## Body Parameters
+
+<ParamField body="url" type="string" required>
+  Callback URL receiving `POST` requests with JSON. Must be `http` or `https`, at most 2048 characters, and must not contain credentials. Literal loopback, RFC 1918 private, carrier-grade NAT, link-local, benchmarking (198.18/15) and multicast/broadcast (224/4) IPv4 addresses, and IPv6 unspecified/loopback, IPv4-mapped, NAT64, 6to4, link-local and unique-local addresses are rejected with `400`, together with single-label hostnames and `.localhost`, `.local`, `.internal` hosts. Hostnames are checked syntactically when the URL is registered; they are not DNS-resolved at that point.
+</ParamField>
+
+<ParamField body="event" type="string" default="call.completed">
+  Event to subscribe to. Currently only `call.completed` is available.
+</ParamField>
+
+<ParamField body="processId" type="string">
+  Optional process id to limit the subscription to calls of that process. Omit to receive calls for every process in the project. Must be a process of the token's project, otherwise `404`.
+</ParamField>
+
+## Response
+
+### `201 Created` (new subscription)
+
+<ResponseField name="success" type="boolean">Always `true`</ResponseField>
+<ResponseField name="id" type="string">Subscription id, used to unsubscribe</ResponseField>
+<ResponseField name="event" type="string">Subscribed event</ResponseField>
+<ResponseField name="url" type="string">Registered URL</ResponseField>
+<ResponseField name="processId" type="string">Process filter, or `null` for all processes</ResponseField>
+<ResponseField name="createdAt" type="string">ISO 8601 creation time</ResponseField>
+<ResponseField name="active" type="boolean">Whether deliveries are enabled</ResponseField>
+<ResponseField name="secret" type="string">
+  HMAC secret (64 hex characters) for verifying `X-Vox-Signature`. **Returned only in this `201` response.** Store it; it is never returned again by this endpoint or by [List Webhook Subscriptions](/api-reference/webhooks-list).
+</ResponseField>
+
+### `200 OK` (already subscribed)
+
+The same `(project, url, event, processId)` already exists: the existing subscription is returned with its `id` and no `secret`. If that subscription was disabled after repeated delivery failures, re-subscribing re-activates it and resets its failure count.
+
+## Example
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://crm.uservox.ai/api/v1/webhooks/subscribe \
+  -H "Authorization: Bearer <your-project-api-key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://n8n.example.com/webhook/uservox-call-completed",
+    "event": "call.completed"
+  }'
+```
+
+```json 201 Created
+{
+  "success": true,
+  "id": "64b000000000000000000111",
+  "event": "call.completed",
+  "url": "https://n8n.example.com/webhook/uservox-call-completed",
+  "processId": null,
+  "createdAt": "2026-12-28T10:15:00.000Z",
+  "active": true,
+  "secret": "8f14e45fceea167a5a36dedd4bea2543c1a1a1b6d5f4e3c2b1a0f9e8d7c6b5a4"
+}
+```
+</CodeGroup>
+
+## Error Responses
+
+<ResponseExample>
+
+```json 400 Bad Request
+{
+  "success": false,
+  "error": "url host is not allowed"
+}
+```
+
+```json 400 Bad Request
+{
+  "success": false,
+  "error": "processId must be a valid id"
+}
+```
+
+```json 401 Unauthorized
+{
+  "error": "Invalid API key"
+}
+```
+
+```json 403 Forbidden
+{
+  "success": false,
+  "error": "A project API key is required"
+}
+```
+
+```json 404 Not Found
+{
+  "success": false,
+  "error": "Process not found"
+}
+```
+
+</ResponseExample>
+
+## Notes
+
+- `url` and `processId` together decide the identity of a subscription: subscribing again for a different process creates a separate subscription.
+- Delivery behavior, payload and signature verification are described in [Call Completed Webhook](/api-reference/call-completed-webhook).
+- **Rotating the secret:** unsubscribe the URL and subscribe it again. A repeat subscribe for an existing subscription returns `200` with no `secret`.
+- Remove a subscription with [Unsubscribe Webhook](/api-reference/webhooks-unsubscribe).

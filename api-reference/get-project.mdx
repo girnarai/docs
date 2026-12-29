@@ -1,0 +1,65 @@
+---
+title: "Get Project (Token Check)"
+api: "GET /project"
+description: "Check a project API token and return the project id and name. Use it to confirm a credential before calling any data endpoint."
+---
+
+Checks the project API token in the `Authorization` header and returns the project it belongs to. Use it as a credential test or connection check: a valid token returns `200` with the project identity, a wrong or missing token returns `401`, and the internal server token (not a project token) returns `403`.
+
+## Authentication
+
+```bash
+Authorization: Bearer <your-project-api-key>
+```
+
+The token is a **project** API token. The internal server token is rejected with `403` because it is not tied to a project.
+
+## Response
+
+<ResponseField name="success" type="boolean">
+  Always `true` on a `200`
+</ResponseField>
+
+<ResponseField name="projectId" type="string">
+  MongoDB ObjectId of the project the token belongs to
+</ResponseField>
+
+<ResponseField name="title" type="string">
+  Project name, or `null` if the project has no title
+</ResponseField>
+
+## Example
+
+<CodeGroup>
+```bash cURL
+curl https://crm.uservox.ai/api/v1/project \
+  -H "Authorization: Bearer <your-project-api-key>"
+```
+
+```json Response
+{
+  "success": true,
+  "projectId": "64abc123def4567890123456",
+  "title": "Acme Sales"
+}
+```
+</CodeGroup>
+
+## Error Responses
+
+<ResponseExample>
+
+```json 401 Unauthorized
+{
+  "error": "Invalid API key"
+}
+```
+
+```json 403 Forbidden
+{
+  "success": false,
+  "error": "A project API key is required"
+}
+```
+
+</ResponseExample>

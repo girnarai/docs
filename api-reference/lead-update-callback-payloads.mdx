@@ -17,6 +17,10 @@ Independent of which of these fires, if the callback's **Payload Format** is set
 
 ---
 
+## Project-level webhook subscriptions
+
+The callbacks on this page are configured per Process in Process → Advanced Settings. Separately, a project API token can register a callback URL for the `call.completed` event with [Subscribe Webhook](/api-reference/webhooks-subscribe); those subscriptions deliver the normalized payload described in [Call Completed Webhook](/api-reference/call-completed-webhook) and are what the n8n and Zapier integrations use.
+
 ## Activity Update
 
 Covered in full, with real examples, in [Activity Payloads](/api-reference/activity-payloads). A few fields are always present but easy to miss there because they're absent from those particular examples:

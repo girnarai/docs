@@ -155,6 +155,7 @@
             "pages": [
               "whatsapp/prepare-business",
               "whatsapp/connect-whatsapp",
+              "whatsapp/migrate-from-another-provider",
               "whatsapp/display-name-and-blue-tick",
               "whatsapp/change-display-name",
               "whatsapp/account-status",

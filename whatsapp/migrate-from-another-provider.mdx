@@ -1,0 +1,118 @@
+---
+title: "Move your WhatsApp number from another provider"
+description: "Move a WhatsApp Business Account that another provider (BSP) manages, such as 360dialog, to Uservox."
+---
+
+## Overview
+
+If another WhatsApp provider (a BSP such as 360dialog, Gupshup or Interakt) already manages your WhatsApp Business Account (WABA), Meta won't let you connect that account to Uservox until the provider lets go of it.
+
+You keep your number, display name and templates. You only remove the old provider and then connect the same account to Uservox.
+
+The steps are:
+
+1. Cancel your plan with your current provider.
+2. In Meta, remove the provider from your messaging account, your WhatsApp account, and then your business portfolio.
+3. Wait 15 minutes.
+4. Connect WhatsApp in Uservox again.
+
+---
+
+## The error you see
+
+When you click **Connect WhatsApp** and choose an account that another provider manages, the Meta window stops at **Select the business assets to share with Uservox** with this message:
+
+> Go back and choose a different phone number or contact Uservox to finish setup. A partner already manages this WhatsApp account through another provider. (#2494156)
+
+You may also see the warning **This number is already used for another integration**.
+
+![Meta window: a partner already manages this WhatsApp account through another provider](/images/whatsapp/migrate-error-another-provider.png)
+
+Choosing another number or ticking the conversation routing box doesn't help. Follow the steps below, then try again.
+
+---
+
+## Step 1: Cancel with your current provider
+
+Ask your current provider to cancel your WhatsApp plan and release your WhatsApp Business Account. Most providers have a **Cancel** or **Terminate** option in their dashboard; otherwise, write to their support.
+
+When they release it, the provider's credit line in Meta shows **Access removed**. To check, go to [**Billing & payments**](https://business.facebook.com/billing_hub) → **Monthly invoicing** → **Credit lines**.
+
+![Meta Billing & payments: credit line allocated from 360Dialog shows Access removed](/images/whatsapp/migrate-credit-line-removed.png)
+
+<Warning>
+**Pay any outstanding balance first.** If your account still owes money for messages, Meta won't let you remove the provider and shows **WhatsApp account cannot be deleted. Your account has an outstanding balance.** Settle the bill with your provider (or in Billing & payments) and try again.
+</Warning>
+
+![Meta: WhatsApp account cannot be deleted because of an outstanding balance](/images/whatsapp/migrate-outstanding-balance.png)
+
+---
+
+## Step 2: Remove the provider in Meta
+
+Open [**Meta Business Settings**](https://business.facebook.com/settings) for your business portfolio. You need **full control** of the business portfolio to remove partners.
+
+Remove the provider in this order.
+
+### 2a. From your messaging account
+
+1. Go to **Accounts** → **Messaging accounts** and select your messaging account.
+2. Open the **Partners** tab.
+3. Next to your old provider, click **Manage** and remove its access.
+
+When you're done, the old provider is no longer in the list.
+
+![Meta Business Settings: Messaging accounts, Partners tab](/images/whatsapp/migrate-messaging-account-partners.png)
+
+### 2b. From your WhatsApp account
+
+1. Go to **Accounts** → **WhatsApp accounts** and select your WhatsApp account (your phone number).
+2. Open the **Partners** tab and remove your old provider the same way.
+
+![Meta Business Settings: WhatsApp accounts, Partners tab](/images/whatsapp/migrate-whatsapp-account-partners.png)
+
+3. Open **More** → **Linked messaging accounts**. If the old provider still appears in the **Partners** column, click **⋯** on that row and remove it.
+
+![Meta Business Settings: WhatsApp account linked messaging accounts](/images/whatsapp/migrate-whatsapp-account-linked-messaging.png)
+
+### 2c. From your business portfolio's Partners
+
+1. Go to **Users** → **Partners**.
+2. Select your old provider (here **360Dialog**). The right side lists the WhatsApp accounts it can access.
+3. Click **⋯** next to **Assign assets** and remove the partner.
+
+![Meta Business Settings: Partners, 360Dialog with full access to WhatsApp accounts](/images/whatsapp/migrate-business-partners.png)
+
+<Tip>
+If Meta still shows the error after the 15-minute wait in Step 3, come back to **Users** → **Partners** and remove **every** partner listed there, including an old **Uservox** entry from an earlier attempt. Uservox adds itself again when you connect.
+</Tip>
+
+---
+
+## Step 3: Wait 15 minutes
+
+Meta takes a while to update. Wait at least **15 minutes** after removing the partners before you connect again. If you try too early, you may still see error #2494156.
+
+---
+
+## Step 4: Connect WhatsApp in Uservox
+
+1. Open [**WhatsApp**](https://app.uservox.ai/whatsapp) in Uservox and click **Connect WhatsApp**.
+2. In the Meta window, choose the **same** business portfolio and WhatsApp account. Follow the steps in [Connect your WhatsApp Business Account](/whatsapp/connect-whatsapp).
+3. Click **Confirm**. Uservox registers your number and moves your billing to Uservox.
+
+When the setup shows **Live**, the move is done. In WhatsApp Manager, under **Phone numbers**, your number is listed with its display name.
+
+![WhatsApp Manager: phone number connected](/images/whatsapp/migrate-number-connected.png)
+
+Your approved templates stay on your WhatsApp account. To bring them into Uservox, see [Import templates from another WhatsApp account](/whatsapp/import-templates).
+
+---
+
+## Still stuck?
+
+- **The error still shows after 15 minutes.** Check the three places in Step 2 again, plus the credit line in Step 1. A provider left in any one of them blocks the connection.
+- **You can't remove the provider.** You need full control of the business portfolio. Ask a business portfolio admin to do it, or ask them to give you full control.
+- **The provider's credit line doesn't show Access removed.** Your provider hasn't released the account yet. Contact them again.
+
+If none of this helps, contact Uservox support and include the session ID shown at the bottom of the Meta window.

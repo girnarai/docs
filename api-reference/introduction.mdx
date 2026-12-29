@@ -69,9 +69,39 @@ To get your Process ID, navigate to the [Processes](https://app.uservox.ai/proce
 
 ### Activities
 
-<Card title="Get Activity" icon="clock" href="/api-reference/get-activity">
-  Retrieve a single activity by its ID
-</Card>
+<CardGroup cols={2}>
+  <Card title="Get Activity" icon="clock" href="/api-reference/get-activity">
+    Retrieve a single activity by its ID
+  </Card>
+  <Card title="Call Completed Webhook" icon="bell" href="/api-reference/call-completed-webhook">
+    Payload, signature and delivery rules for call.completed events
+  </Card>
+</CardGroup>
+
+### Webhooks
+
+<CardGroup cols={2}>
+  <Card title="Subscribe Webhook" icon="plus" href="/api-reference/webhooks-subscribe">
+    Register a callback URL for call.completed events
+  </Card>
+  <Card title="List Webhook Subscriptions" icon="list" href="/api-reference/webhooks-list">
+    List registered webhook URLs of the project
+  </Card>
+  <Card title="Unsubscribe Webhook" icon="minus" href="/api-reference/webhooks-unsubscribe">
+    Remove a webhook subscription by id or URL
+  </Card>
+</CardGroup>
+
+### Project and Processes
+
+<CardGroup cols={2}>
+  <Card title="Get Project (Token Check)" icon="key" href="/api-reference/get-project">
+    Check a token and get the project id and name
+  </Card>
+  <Card title="List Processes" icon="diagram-project" href="/api-reference/list-processes">
+    List processes (id, title) for dropdowns
+  </Card>
+</CardGroup>
 
 ### Conversations
 

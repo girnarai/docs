@@ -136,6 +136,14 @@
             ]
           },
           {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/n8n",
+              "integrations/zapier"
+            ]
+          },
+          {
             "group": "Zoho CRM",
             "pages": [
               "zoho/setup",
@@ -185,7 +193,8 @@
           {
             "group": "API Documentation",
             "pages": [
-              "api-reference/introduction"
+              "api-reference/introduction",
+              "api-reference/get-project"
             ]
           },
           {
@@ -224,6 +233,15 @@
             "group": "Processes",
             "pages": [
               "api-reference/list-processes"
+            ]
+          },
+          {
+            "group": "Webhooks",
+            "pages": [
+              "api-reference/webhooks-subscribe",
+              "api-reference/webhooks-list",
+              "api-reference/webhooks-unsubscribe",
+              "api-reference/call-completed-webhook"
             ]
           }
         ]

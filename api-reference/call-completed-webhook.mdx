@@ -1,0 +1,114 @@
+---
+title: "Call Completed Webhook"
+description: "Payload, headers, signature and delivery rules for the call.completed webhook sent to URLs registered with POST /webhooks/subscribe."
+---
+
+When a call finishes and its disposition analysis is complete, Uservox sends one `POST` with `Content-Type: application/json` to every active subscription of the project that matches the call's process. This is the event behind the n8n trigger and the Zapier trigger.
+
+## When it fires
+
+- After the call activity is updated and its analysis exists (`result.analysis`).
+- Only for calls that were actually placed and analysed. Activities where no call happened do **not** emit: precheck failures (`PRECHECK_FAILED`), skipped dials (daily call cap, country/provider mismatch, `NO_CALL_SKIP_REASONS`), dial errors and `triggerEvaluation.passed === false` activities. Calls whose analysis never completed (for example `dispositionStatus: failed`) are not emitted either.
+- One event per call activity per subscription. A re-update of the same activity is not emitted again; the idempotency claim (30-day window) skips a second delivery for the same `(subscription, activity, event)`.
+
+## Payload
+
+<ResponseField name="event" type="string">Always `call.completed`</ResponseField>
+<ResponseField name="activityId" type="string">Call activity id. Stable across retry attempts of the same delivery; use it to deduplicate.</ResponseField>
+<ResponseField name="leadId" type="string">Lead id</ResponseField>
+<ResponseField name="projectId" type="string">Project id</ResponseField>
+<ResponseField name="processId" type="string">Process id of the lead</ResponseField>
+<ResponseField name="referenceId" type="string">Your external reference id for the lead, or `null`</ResponseField>
+<ResponseField name="phone" type="string">Lead phone number, or `null`</ResponseField>
+<ResponseField name="leadData" type="object">Lead summary: `{ "phone": ..., "name": ... }`</ResponseField>
+<ResponseField name="outcome" type="string">Final disposition text (for example `Interested`), or `null`</ResponseField>
+<ResponseField name="outcomeType" type="string">Disposition type (for example `positive`, `negative`, `neutral`), or `null`</ResponseField>
+<ResponseField name="summary" type="string">AI summary of the conversation, or `null`</ResponseField>
+<ResponseField name="callStatus" type="string">Telephony call status (for example `completed`), or `null`</ResponseField>
+<ResponseField name="connectedStatus" type="string">Whether the call connected (for example `connected`, `not-connected`), or `null`</ResponseField>
+<ResponseField name="collectedData" type="object">Key/value data collected from the conversation (the call's variable map). Empty object when no data was extracted.</ResponseField>
+<ResponseField name="leadDisposition" type="string">Latest disposition stored on the lead, or `null`</ResponseField>
+<ResponseField name="leadSummary" type="string">Latest summary stored on the lead, or `null`</ResponseField>
+<ResponseField name="leadConnectedStatus" type="boolean">`true` if a human has ever been reached on this lead; `null` otherwise (a `false` value is stored as `null` in the payload)</ResponseField>
+<ResponseField name="timestamp" type="number">Event time in epoch milliseconds</ResponseField>
+
+## Headers
+
+| Header | Meaning |
+|---|---|
+| `X-Vox-Event` | Event name, `call.completed` |
+| `X-Vox-Delivery` | Delivery id (MongoDB ObjectId of the delivery record); the same value is sent on every retry attempt |
+| `X-Vox-Timestamp` | Unix time in seconds when the request was signed |
+| `X-Vox-Signature` | `sha256=<hex>` where `<hex>` is HMAC-SHA256 over `<timestamp>.<raw body>` using the subscription `secret` |
+| `User-Agent` | `UserVox-Webhooks/1.0` |
+
+The `secret` is returned only when the subscription is created (`201` on [Subscribe Webhook](/api-reference/webhooks-subscribe)). Sign over the exact raw request body and the `X-Vox-Timestamp` value separated by a dot. The timestamp, signature and `X-Vox-Delivery` are computed once per delivery and reused on its retry attempts.
+
+<CodeGroup>
+```javascript Node.js
+const crypto = require('crypto');
+
+function isValidSignature(secret, rawBody, timestamp, signatureHeader) {
+  const expected = 'sha256=' + crypto
+    .createHmac('sha256', secret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest('hex');
+  if (typeof signatureHeader !== 'string') return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signatureHeader);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+```
+
+```python Python
+import hmac, hashlib
+
+def is_valid_signature(secret, raw_body, timestamp, signature_header):
+    if isinstance(raw_body, str):
+        raw_body = raw_body.encode()
+    expected = "sha256=" + hmac.new(
+        secret.encode(), timestamp.encode() + b"." + raw_body, hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(expected, signature_header or "")
+```
+</CodeGroup>
+
+## Example payload
+
+```json
+{
+  "event": "call.completed",
+  "activityId": "64b000000000000000000222",
+  "leadId": "64b000000000000000000333",
+  "projectId": "64abc123def4567890123456",
+  "processId": "64def456abc789012345678",
+  "referenceId": "crm-1001",
+  "phone": "+919876543210",
+  "leadData": { "phone": "+919876543210", "name": "Test Lead" },
+  "outcome": "Interested",
+  "outcomeType": "positive",
+  "summary": "Asked for a callback tomorrow evening.",
+  "callStatus": "completed",
+  "connectedStatus": "connected",
+  "collectedData": { "budget": "2BHK", "city": "Pune" },
+  "leadDisposition": "Interested",
+  "leadSummary": "Asked for a callback tomorrow evening.",
+  "leadConnectedStatus": true,
+  "timestamp": 1798600000000
+}
+```
+
+## Delivery rules
+
+<Warning>
+  Deliveries are fire-and-forget after the activity update: a failing or slow URL never blocks the call pipeline. Respond `2xx` quickly (`< 10 s` timeout).
+</Warning>
+
+- **At-most-once delivery.** All attempts happen inside the dispatcher process: first request, then up to 2 retries. If all three fail, the event is not retried later; the 30-day idempotency claim stays in place and no new event is created for that activity.
+- Timeout per attempt: 10 seconds.
+- Retries: up to 3 attempts total on network errors, `429` and `5xx`. Backoff between attempts: `0.5 s`, then `2 s` (can be overridden by the server setting `WEBHOOK_RETRY_BASE_MS`).
+- Permanent `4xx` responses (other than `429`), `410` and `3xx` redirects stop retrying immediately. Redirects are not followed (`maxRedirects: 0`), so register the final URL of your endpoint.
+- `410 Gone`: the subscription is deactivated immediately.
+- Repeated failures: a `failureStreak` counter increments on every failed delivery and resets on success; the subscription is deactivated at 20 consecutive failures. Re-subscribing the same `(url, event, processId)` re-activates it and resets the counter (see [Subscribe Webhook](/api-reference/webhooks-subscribe)).
+- `X-Vox-Timestamp` plus the signature protect against replay of old payloads: reject requests whose timestamp is older than your tolerance window.

@@ -5,7 +5,7 @@ description: "Send an approved WhatsApp template to any number with your own val
 
 ## Overview
 
-Before you use a template with customers, send it to your own phone. You pick an **approved** template, enter a number, fill in the values for `{{1}}`, `{{2}}`…, check the preview and send.
+Before you use a template with customers, send it to your own phone. You pick an **approved** template, enter a number, fill in your own values if you like, check the preview and send.
 
 <Note>
 Only **project admins** can send test messages. A test message is a real WhatsApp message and is billed like any other.
@@ -16,15 +16,17 @@ Only **project admins** can send test messages. A test message is a real WhatsAp
 ## Send a test
 
 1. Open [**WhatsApp → Templates**](https://app.uservox.ai/whatsapp/templates).
-2. Click **Send test** next to an approved template. You can also click **Send test** at the top of the page, or open a template and click **Send test** in its preview.
+2. Open an approved template's **⋮** menu and click **Send test**. You can also click **More → Send test** at the top of the page, or open a template and click **Send test** in its preview.
 3. Fill in the form:
 
 | Field | Description |
 | :--- | :--- |
 | **Template** | Only **approved** templates are listed. |
 | **Send to** | The phone number with country code, e.g. `919876543210`. A 10-digit number is taken as an Indian number (+91). |
-| **Header `{{1}}`** | Shown only when the template's header has a value. |
-| **Values** | One box per `{{1}}`, `{{2}}`… in the body, in order. Every value is required. |
+| **Values** (optional) | One box per `{{1}}`, `{{2}}`… in the body, in order. |
+| **Other values** | Shown only when the template needs them: a header text or file, a location, the end of a link, an offer code, a one-time code, the end of an offer, or the files and text of carousel cards. |
+
+Leave a value empty to use the template's sample. Only the phone number is required, plus the place if the template has a location header.
 
 The **Preview** shows the message with your values filled in.
 
@@ -40,7 +42,7 @@ The message usually arrives within a few seconds. Click **Send another** to try 
 
 ## Check delivery
 
-Every test message appears under [**WhatsApp → Messages**](https://app.uservox.ai/whatsapp/messages). Its status changes from **submitted** to **delivered** and **read** as WhatsApp reports back.
+Every test message appears under [**WhatsApp → Messages**](https://app.uservox.ai/whatsapp/messages). Its status changes from **accepted** to **sent**, **delivered** and **read** as WhatsApp reports back.
 
 ![Messages page showing the test message](/images/whatsapp/messages.png)
 
@@ -51,9 +53,7 @@ Every test message appears under [**WhatsApp → Messages**](https://app.uservox
 | Message | What to do |
 | :--- | :--- |
 | Enter a full phone number with country code | Use the number with country code, e.g. `919876543210`. |
-| Fill in every value before sending | Every `{{n}}` needs a value. |
 | Only approved templates can be sent | Wait for Meta to approve the template. See [template status](/whatsapp/create-template#approval-and-status). |
-| Not supported yet | Test messages don't support templates with an image, video or document header, or with a website button that contains a value. |
 | An error from WhatsApp | The message shows WhatsApp's reason, for example a number that isn't on WhatsApp. |
 
 ---
@@ -66,7 +66,7 @@ If you've connected Claude or another AI client to Uservox through the [MCP serv
 Send the service_reminder template in English to 919876543210 with Priya and 25 Nov as the values.
 ```
 
-Claude sends the approved template from your project's connected WhatsApp number, filling the values in order: the header `{{1}}` if there is one, then the body `{{1}}`, `{{2}}`…. Like the form, it refuses to send if any value is missing. Unlike the form, it can also fill a **Visit website** button that contains a value, or an offer code.
+Claude sends the approved template from your project's connected WhatsApp number and fills the body's `{{1}}`, `{{2}}`… in order. It can also fill a header, a location, link and code buttons, an offer's end time and carousel cards. Unlike the form, it doesn't use the template's samples: every value must be given.
 
 The message shows up under [**WhatsApp → Messages**](https://app.uservox.ai/whatsapp/messages), and you can ask Claude for its delivery status too, e.g. "Was the test to 919876543210 delivered?"
 

@@ -1,0 +1,76 @@
+---
+title: "WhatsApp calling"
+description: "Let customers call your WhatsApp number and have your AI agent answer, and call customers back on WhatsApp once they allow it."
+---
+
+## Overview
+
+Customers can call your business inside WhatsApp, and your Uservox agent answers. With the customer's permission, the agent can also call them on WhatsApp.
+
+Open [**WhatsApp → Calling**](https://app.uservox.ai/whatsapp/calling).
+
+![WhatsApp calling page](/images/whatsapp/calling.png)
+
+<Note>
+Only **project admins** can change these settings. Calling needs a [connected WhatsApp number](/whatsapp/connect-whatsapp). If your project uses another project's number, set up calling in that project.
+</Note>
+
+---
+
+## Answer incoming calls
+
+1. Turn on **Answer calls with the agent**.
+2. Choose the **Number** customers call and the **Agent** that answers.
+3. Fill in the optional fields if you need them:
+
+| Field | Description |
+| :--- | :--- |
+| **Process** | The process callers belong to. |
+| **Voice** | The voice the agent speaks with. |
+| **Language** | The language of the call, e.g. `hi`. |
+
+4. Set the **Limits**, then click **Save**.
+
+| Limit | Description |
+| :--- | :--- |
+| **Concurrent calls** | How many calls can run at the same time, from 1 to 50. The default is 2. |
+| **Allowlist** | Only these numbers can call. Leave it empty to allow everyone. Useful while you're testing. |
+| **Allow callbacks** | Lets the agent call customers on WhatsApp. |
+| **Callback country codes** | Countries the agent can call. The default is `91` (India). |
+
+---
+
+## Call a customer
+
+WhatsApp lets a business call a customer only after the customer allows it.
+
+1. Turn on **Allow callbacks** under **Limits** and save. The **Call a customer** box appears.
+2. Enter the number with its country code, e.g. `919812345678`.
+3. Click **Request permission**. The customer gets a message where they can allow calls.
+4. Once they allow it, click **Call**. Your agent makes the call.
+
+You can also ask for permission in a template: tick **Ask permission to call** when you [create the template](/whatsapp/create-template#ask-permission-to-call).
+
+---
+
+## Recent calls
+
+Each call shows when it started, whether it was **Incoming** or a **Callback**, the customer's number, its state, the talk time and the recording. Click **Hang up** to end a call that's still running.
+
+---
+
+## If a call doesn't go through
+
+| Message | What to do |
+| :--- | :--- |
+| No call permission from this customer | Click **Request permission** and wait for the customer to allow calls. |
+| Call permission expired | Ask for permission again. |
+| Customer declined calls / Customer revoked permission | Don't call on WhatsApp. Send a message instead. |
+| WhatsApp call limit reached | WhatsApp limits how often you can call one customer. Try again later. |
+| Callbacks not available in this country | Check **Callback country codes**. WhatsApp doesn't offer these calls in every country. |
+| Number not allowlisted | Add the number to the **Allowlist**, or clear the list. |
+| Outbound calling is off | Turn on **Allow callbacks** and save. |
+| All lines are busy | Wait for a call to end, or raise **Concurrent calls**. |
+| Use a full number with country code | Enter the number with its country code, e.g. `919812345678`. |
+
+For any other message, contact support@uservox.ai.

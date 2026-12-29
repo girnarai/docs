@@ -1,0 +1,97 @@
+---
+title: "WhatsApp analytics"
+description: "See how your WhatsApp messages performed: how many were delivered and read, how customers responded, which templates worked, and why some messages weren't delivered."
+---
+
+## Overview
+
+The **Analytics** tab shows what happened to your WhatsApp messages, from sending to the customer's reply. Open [**WhatsApp → Analytics**](https://app.uservox.ai/whatsapp/analytics).
+
+![WhatsApp analytics overview](/images/whatsapp/analytics-overview.png)
+
+At the top of the page:
+
+- **All processes**: show one process only.
+- **Dates**: the last 7 days by default.
+- **Refresh**: load the latest numbers.
+- **Export CSV**: download what's on the screen.
+
+---
+
+## Overview and messages per day
+
+| Number | Meaning |
+| :--- | :--- |
+| **Sent** | Messages sent in the period. |
+| **Delivered** | Messages that reached the customer's phone. |
+| **Read** | Messages the customer opened. Customers who turn off read receipts on WhatsApp aren't counted. |
+| **Responded** | Messages the customer answered, by tapping a button or typing. |
+
+The **Didn't go as planned** line shows what needs a look: failed messages, messages not delivered yet, taps on a button with no route, and messages blocked before sending. Point at an item to see what it means.
+
+**Not delivered yet** isn't a failure. The customer's phone is often off or offline.
+
+**Messages per day** shows the same results for each day. Point at a bar for that day's numbers.
+
+---
+
+## Responses and sending speed
+
+- **How customers responded** splits the answers into tapped a button, typed a reply, and both. Each message counts once.
+- **Sending speed** shows how many messages were retried or waited for their turn, and the average wait. Some waiting is normal, because WhatsApp limits how fast a number can send. You can set your own pace in [Settings](/whatsapp/settings-and-messages#sending-pace).
+
+---
+
+## What the buttons did
+
+For processes that use a [button flow](/essentials/whatsapp-events), this shows what happened after each tap.
+
+![What the buttons did](/images/whatsapp/analytics-buttons.png)
+
+| Color | Meaning |
+| :--- | :--- |
+| **Moved the lead on** | The tap took the lead to its next step. |
+| **Ignored: old message** | The customer tapped a message from an earlier step, so the lead stayed where it was. |
+| **Ignored: button has no route** | No step is chosen for this button, so the lead stayed where it was. Add one in the process. |
+
+---
+
+## By template
+
+Compare your templates. Each one shows how many messages were sent, delivered, read, tapped and replied to. Switch between **Funnels** and **Table**, and sort by most sent or by delivery, read, tap, reply or failure rate.
+
+![Results by template](/images/whatsapp/analytics-templates.png)
+
+---
+
+## What went wrong
+
+![What went wrong](/images/whatsapp/analytics-problems.png)
+
+| Group | Meaning |
+| :--- | :--- |
+| **Failed after WhatsApp accepted them** | WhatsApp took the message but couldn't deliver it, for example because the number isn't on WhatsApp. |
+| **Blocked before sending** | Uservox held the message back on purpose: the customer opted out, the number isn't on WhatsApp, or a marketing limit was reached. |
+| **Refused by WhatsApp** | WhatsApp didn't accept the message, for example because a value was missing. |
+
+To see the messages themselves, open [Messages](/whatsapp/settings-and-messages#messages) and filter by **Status**.
+
+---
+
+## Who can be messaged
+
+How many customers are opted in, opted out of marketing, or opted out of everything, right now. This covers the whole project, whichever process you choose. Below it are the opt-outs and opt-ins in the period. See [Opt-out and marketing limits](/whatsapp/settings-and-messages#opt-out-and-marketing-limits).
+
+---
+
+## Agent chats
+
+How many messages your team typed to customers, and the outcomes they chose when they closed chats. **Moved the lead** means the outcome took the lead to another step. See [Inbox](/whatsapp/inbox).
+
+---
+
+## Related
+
+- [Create and manage WhatsApp templates](/whatsapp/create-template)
+- [Campaigns](/whatsapp/campaigns), which have their own report
+- [WhatsApp settings and messages](/whatsapp/settings-and-messages)

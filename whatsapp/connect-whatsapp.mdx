@@ -7,7 +7,7 @@ description: "Connect your WhatsApp Business Account (WABA) to Uservox so you ca
 
 To send WhatsApp templates from your own number, connect your **WhatsApp Business Account (WABA)** to Uservox. You do this once per project, in a few minutes, through a short Meta window.
 
-Until a WABA is connected, the **WhatsApp** page shows the onboarding screen below.
+Until a WABA is connected, the **WhatsApp** page asks you to connect one. The connect page looks like this:
 
 ![Connect WhatsApp onboarding page](/images/whatsapp/connect-onboarding-page.png)
 
@@ -71,7 +71,7 @@ Meta lists the access Uservox needs to send and receive WhatsApp messages for yo
 
 Uservox registers your number, usually in under a minute. You then land on the **Templates** page of **WhatsApp**, and your number is live.
 
-If setup takes longer, you see the steps below instead. The page updates on its own, so you can leave it open or come back later. When the last step shows **Live**, the **Templates** page opens.
+If setup takes longer, you see its steps instead: **Meta account connected**, **Messages routed to Uservox**, **Number registered** and **Live**. The page updates on its own, so you can leave it open or come back later. When the last step shows **Live**, the **Templates** page opens.
 
 ![WhatsApp number being set up](/images/whatsapp/connect-setting-up.png)
 
@@ -79,7 +79,7 @@ If setup takes longer, you see the steps below instead. The page updates on its 
 
 If your WhatsApp account already has approved templates, for example after you [moved from another provider](/whatsapp/migrate-from-another-provider), Uservox brings them in as soon as your number is live. They are on the **Templates** page, ready to send. To pull in templates you make later in WhatsApp Manager, click **Refresh from WhatsApp**.
 
-To copy templates from a **different** WhatsApp account, for example one your old provider set up, click **Import templates**. See [Import templates from another WhatsApp account](/whatsapp/import-templates).
+To copy templates from a **different** WhatsApp account, for example one your old provider set up, click **More → Import templates**. See [Import templates from another WhatsApp account](/whatsapp/import-templates).
 
 If you're starting fresh, [create your first template](/whatsapp/create-template).
 
@@ -97,6 +97,38 @@ Common reasons:
 | Already connected to another project | That account is linked to another Uservox project. Use a different account or ask your Uservox contact. |
 | Account was not shared | In the Meta window, select a WhatsApp Business Account in step 3, then confirm. |
 | Signup session expired | Run signup again and finish it without long pauses. |
+| Two-step verification is on | Turn off the number's two-step verification PIN in WhatsApp Manager, or ask your previous provider to do it. Then retry. |
+| Billed through another provider | Your previous provider still pays for the account. See [Move from another provider](/whatsapp/migrate-from-another-provider). |
+| Couldn't load Facebook | An ad blocker, browser protection or company firewall is blocking it. Allow it for this site, or use a normal Chrome window without extensions. |
+| The Facebook window did not open | Allow popups for app.uservox.ai and click **Connect WhatsApp** again. |
+
+---
+
+## Use a number your organization already has
+
+If another project in your organization has a WhatsApp number, you can use it here too. There's no new setup with Meta.
+
+1. On the connect page, find **Use a number your organization already has**.
+2. Click **Use this number** next to the number, and confirm.
+
+| Shared between the projects | Separate for each project |
+| :--- | :--- |
+| The number and its display name | Templates |
+| Opt-outs and marketing limits | Processes and leads |
+| Replies to typed messages and sending pace | Inbox and messages |
+
+Shared settings and [calling](/whatsapp/calling) are changed in the project that owns the number. If that project disconnects WhatsApp, this project loses the number too.
+
+---
+
+## Disconnect WhatsApp
+
+1. Open **Account Settings → WhatsApp**.
+2. Click **Disconnect WhatsApp**, type `DISCONNECT` and confirm.
+
+<Warning>
+Your processes stop sending WhatsApp messages, and the project's templates are removed from Uservox. Projects that share the number lose it as well. Your WhatsApp Business Account on Meta isn't deleted.
+</Warning>
 
 ---
 

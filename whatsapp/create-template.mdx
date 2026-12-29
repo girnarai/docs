@@ -11,7 +11,9 @@ Templates live under [**WhatsApp → Templates**](https://app.uservox.ai/whatsap
 
 ![WhatsApp templates list](/images/whatsapp/templates-list.png)
 
-Each row shows the template's name and language, its **category**, its **status**, how many messages were sent and tapped in the selected period, and when it was last updated. Click a row to preview the template.
+Each card shows the message, its **category** and **status**, the **quality** WhatsApp gives it, how many messages were sent and tapped, and which process uses it. Click a card to open its [preview](#preview-a-template).
+
+To find a template, use the status tabs, the search box, or the filters for category, language and process. The process filter also has **Not used anywhere**. Switch to **List** for a compact table.
 
 <Note>
 Templates need a connected WhatsApp Business Account. See [Connect your WhatsApp Business Account](/whatsapp/connect-whatsapp).
@@ -30,19 +32,36 @@ Click **Create template**, or **From library** to start from a ready-made templa
 | **Name** | Lowercase letters, numbers and underscores only, e.g. `service_booking_confirmation`. Other characters are replaced automatically; the form shows the name that will be saved. |
 | **Language** | The language the message is written in. Create one template per language. |
 | **Category** | **Utility** for updates about something the customer asked for (confirmations, reminders). **Marketing** for offers and promotions; it costs more per message. **Authentication** for one-time codes. |
-| **Header** (optional) | A short bold title above the message, which can contain one value, `{{1}}`. Or a **photo, video or PDF**: you upload a sample for Meta's review, and choose the real file each time you send it, from the [Inbox](/whatsapp/inbox#send-a-template) or a [campaign](/whatsapp/campaigns). |
-| **Body** | The main message. Use `{{1}}`, `{{2}}`, `{{3}}`… for values that change per customer, such as a name or a date. |
+| **Format** | **Standard** for most messages. Marketing templates can also be a [limited-time offer or a carousel](#offers-and-carousels). |
+| **Header** (optional) | **Text**: a bold title of up to 60 characters, which can contain one value, `{{1}}`. **Image, Video or PDF document**: you upload a sample for Meta's review, and choose the real file when you send. **Location**: you choose the place when you send. |
+| **Body** | The main message, up to 1,024 characters. Use `{{1}}`, `{{2}}`, `{{3}}`… for values that change per customer, such as a name or a date. |
 | **Sample values** | One example for each `{{n}}`. **Required by Meta** to review the template. |
-| **Footer** (optional) | A short grey line under the message, e.g. your business name. |
-| **Buttons** (optional, up to 3) | **Quick reply** (the customer taps a reply), **Visit website** (opens a link) or **Call phone**. |
-
-**Ask permission to call:** tick this box to add a button that lets the customer allow WhatsApp calls from your number. Use it when your team wants to call customers on WhatsApp.
-
-![Ask permission to call option](/images/whatsapp/template-call-permission.png)
+| **Footer** (optional) | A short grey line under the message, up to 60 characters, e.g. your business name. For Marketing templates, the form offers to add *Reply STOP to unsubscribe*. |
+| **Buttons** (optional, up to 10) | See [Buttons](#buttons). |
 
 When everything looks right, click **Submit for review**.
 
 ![Template submitted for review](/images/whatsapp/create-template-submitted.png)
+
+### Buttons
+
+| Button | What it does | How many |
+| :--- | :--- | :--- |
+| **Quick reply** | The customer taps a reply. A process can [move the lead](/essentials/whatsapp-events) based on the tap. | Up to 10 |
+| **Visit website** | Opens a link. The link can end with a value, `{{1}}`. | Up to 2 |
+| **Call phone** | Calls a phone number. | 1 |
+| **Copy offer code** | Copies a code of up to 15 characters. | 1 |
+
+- Button text can be up to 25 characters.
+- Quick replies stay together, before the other buttons.
+- With more than 3 buttons, WhatsApp shows the first 2 and **See all options**.
+- Messages with 4 or more buttons, or with quick replies mixed with other buttons, don't show on WhatsApp for desktop.
+
+### Ask permission to call
+
+Tick **Ask permission to call** to let the customer allow WhatsApp calls from your number. Use it when you want to [call customers on WhatsApp](/whatsapp/calling#call-a-customer).
+
+![Ask permission to call option](/images/whatsapp/template-call-permission.png)
 
 ### Tips for getting approved
 
@@ -50,6 +69,31 @@ When everything looks right, click **Submit for review**.
 - Number values in order (`{{1}}`, `{{2}}`, `{{3}}`) and don't start or end the body with a value.
 - Give realistic sample values, e.g. `Priya` rather than `test`.
 - Avoid excessive punctuation, all-caps and misleading text.
+
+---
+
+## Offers and carousels
+
+Choose these under **Format**. Both are for **Marketing** templates only.
+
+### Limited-time offer
+
+Shows an offer line above the message, with an optional countdown.
+
+![Limited-time offer template](/images/whatsapp/template-offer.png)
+
+- The **offer line** can be up to 16 characters, and the body up to 600.
+- The header can be an image or a video, or left out. There is no footer.
+- A **Visit website** button is required. A countdown also needs a **Copy offer code** button.
+- You set the end time when you send the message, not in the template.
+
+### Carousel
+
+Shows 2 to 10 cards that the customer swipes through. Each card has an image or a video, up to 160 characters of text, and up to 2 buttons.
+
+- All cards use the same kind of media and the same buttons.
+- Either every card has text, or none does.
+- You choose each card's real file when you send the message.
 
 ---
 
@@ -79,8 +123,25 @@ Choose the **Authentication** category to make a template for login or verificat
 ![OTP template form](/images/whatsapp/template-otp.png)
 
 <Note>
-OTP templates can be created and approved here. Sending them with a code filled in from your processes isn't available yet; contact support@uservox.ai if you need it.
+Uservox doesn't create the code. Save the code from your system on the lead, then use that lead field as the **One-time code** in the step that [sends the template](/guides/process/process-actions#send-whatsapp-template).
 </Note>
+
+---
+
+## Variants
+
+A **variant** says the same thing as an existing template in different words. Use variants to try another wording, or to have a replacement ready if WhatsApp pauses a template.
+
+1. Click **Create variant** and choose the template.
+2. Click **Draft with AI**. You can first say what to change, e.g. *sound less promotional*. You can also write the text yourself.
+3. Edit the draft. To add more, click **Approve and add another**, up to 5 at once.
+4. Click **Submit for review**.
+
+![Creating a variant with AI](/images/whatsapp/template-variant.png)
+
+A variant keeps the original's language, values, buttons and header type. Once it's approved, you can [switch your processes to it](#preview-a-template).
+
+You can also open a template's **⋮** menu and click **Duplicate** to start a variant from its text.
 
 ---
 
@@ -93,17 +154,37 @@ OTP templates can be created and approved here. Sending them with a code filled 
 | **Pending** | Waiting for Meta's review. It can't be sent yet. |
 | **Approved** | Ready to use in processes and test messages. |
 | **Rejected** | Not approved. The reason is shown under the status. Fix the template and create it again. |
-| **Paused / Disabled** | Meta stopped the template, usually because customers blocked or reported it. It can't be sent until it's fixed. |
-
-Click a template to see its details and preview. A rejected template also shows the reason.
-
-![Preview of an approved template](/images/whatsapp/template-preview.png)
+| **Paused** | WhatsApp stopped the template for a while because of low quality. It can't be sent until WhatsApp resumes it, which happens on its own. |
+| **Disabled** | WhatsApp stopped the template for good. Create a new one. |
 
 ![A rejected template with the reason](/images/whatsapp/template-rejected.png)
 
 <Note>
 Meta can also change a template's **category** after approval, for example from Utility to Marketing, and rate its **quality**. These changes appear in Uservox automatically.
 </Note>
+
+---
+
+## Preview a template
+
+Click a template to see its details, the message, what you need to fill in to send it, and the processes that use it.
+
+![Preview of an approved template](/images/whatsapp/template-preview.png)
+
+To replace the template in your processes, choose them under **Used in**, choose an approved variant, and click **Switch processes**. The values you filled in are kept, and the new buttons lead to the same steps as the old ones.
+
+---
+
+## See how a template performs
+
+Choose the period next to **Stats**: the last 7, 30 or 90 days. In the **List** view, click the numbers under **Sent / tapped** to see the taps on each button, the results of each process, and WhatsApp's own counts for sent, delivered, read and link taps.
+
+![Templates in the List view with tap details](/images/whatsapp/templates-table.png)
+
+- Only the first tap on a message counts.
+- WhatsApp's own counts cover the whole WhatsApp account, including other projects that use the same number.
+
+For delivery, replies and failures, see [WhatsApp analytics](/whatsapp/analytics).
 
 ---
 
@@ -117,11 +198,15 @@ Refresh only finds templates on the WhatsApp account your number is connected to
 
 ## Delete a template
 
-Click **Delete** on the template's row and confirm. The template is deleted from WhatsApp too.
+Open the template's **⋮** menu, click **Delete** and confirm. The template is deleted from WhatsApp too.
 
 <Warning>
 After you delete a template, **WhatsApp blocks its name for 30 days**. Use a different name if you need a similar template sooner.
 </Warning>
+
+<Note>
+WhatsApp allows 250 templates for a business that isn't verified, and up to 6,000 once it is. You can create up to 100 an hour.
+</Note>
 
 ---
 

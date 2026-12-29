@@ -1,11 +1,11 @@
 ---
 title: "WhatsApp settings and messages"
-description: "See your connected WhatsApp number, choose the default number, forward incoming WhatsApp webhooks to your own systems, and check sent and received messages."
+description: "Manage your WhatsApp number, opt-outs, marketing limits, automatic replies and sending pace, forward incoming webhooks, and check every sent and received message."
 ---
 
 ## Overview
 
-The WhatsApp section has these tabs: **Inbox**, **Templates**, **Campaigns**, **Analytics**, **Messages**, **Calling**, **Settings** and **Conversations**. This page covers **Settings** and **Messages**. See also [Inbox](/whatsapp/inbox) and [Campaigns](/whatsapp/campaigns).
+The WhatsApp section has these tabs: **Inbox**, **Templates**, **Campaigns**, **Analytics**, **Messages**, **Calling**, **Settings** and **Conversations**. This page covers **Settings** and **Messages**. See also [Inbox](/whatsapp/inbox), [Campaigns](/whatsapp/campaigns), [Analytics](/whatsapp/analytics) and [Calling](/whatsapp/calling). **Conversations** opens your WhatsApp chats on the main Conversations page.
 
 ---
 
@@ -27,6 +27,8 @@ If your account has more than one number, choose another under **Default number*
 
 If no WhatsApp Business Account is connected yet, this section shows a **Connect WhatsApp** button. See [Connect your WhatsApp Business Account](/whatsapp/connect-whatsapp).
 
+If your project uses another project's number, a **Shared number** panel shows which one. See [Use a number your organization already has](/whatsapp/connect-whatsapp#use-a-number-your-organization-already-has).
+
 ### Display name and blue tick
 
 Shows what Meta currently says about your number: business verification, display name, quality rating, messaging limit and blue tick. Uservox emails project admins when any of these change. See [Check your number's status with Meta](/whatsapp/account-status).
@@ -46,6 +48,62 @@ What customers see when they tap your business name in WhatsApp: **About**, **In
 | **Website 1 / 2** | Full links starting with `https://` or `http://`. |
 
 The logo can only be changed in WhatsApp Manager for now.
+
+### Opt-out and marketing limits
+
+![Opt-out and marketing limits](/images/whatsapp/settings-opt-out.png)
+
+**Opt-outs.** Customers can stop your messages by sending a word. These words always work:
+
+| Words | What happens |
+| :--- | :--- |
+| **Opt-out words:** stop, unsubscribe, stop messages, stop promotions, opt out, optout, band karo, message band karo, mat bhejo, mat bhejein | No more marketing templates. |
+| **Stop-all words:** stop all, stopall, unsubscribe all, stop everything, stop all messages, sab band karo, sab messages band karo | No more templates of any kind. |
+| **Subscribe-again words:** start, subscribe, resubscribe, start messages, shuru karo | Messages start again. |
+
+- The whole message must match, so "don't stop" doesn't count.
+- Add your own words, one per line. They work alongside the built-in ones.
+- The customer gets a confirmation each time. Write your own, or leave it empty to use the default shown.
+- A process can make STOP do more, such as stopping calls. See [When a customer sends STOP](/essentials/whatsapp-events#when-a-customer-sends-stop).
+
+**Marketing limit.** Tick **Limit marketing templates per customer** and set how many a customer can get in how many hours, e.g. at most 2 per 24 hours. Messages sent within 24 hours of the customer's last message don't count. WhatsApp also has its own marketing limit for each customer, which always applies.
+
+**Default country code.** Added to 10-digit numbers that don't have one. The default is `91`.
+
+Click **Save opt-out and marketing settings** when you're done.
+
+### Replies to typed messages
+
+Answers customers who type a message instead of tapping a button. This is for processes in **Button flow** mode, where no AI agent replies. See [WhatsApp Events](/essentials/whatsapp-events).
+
+![Replies to typed messages](/images/whatsapp/auto-replies.png)
+
+1. Click **Edit**.
+2. On the **Topics** tab, describe what customers ask about, e.g. *The customer asks where the showroom is or its timings*. AI uses this to recognize the topic. Skip this if you only want to match words.
+3. On the **Replies** tab, click **Add reply** and choose when to send it: the message is about a topic, contains certain words, is exactly certain words, or is any other message.
+4. Write the reply and click **Save**. Use `{{name}}` and other lead fields to make it personal. A reply can also subscribe or unsubscribe the customer.
+
+- Replies are checked from top to bottom, and the first one that fits is sent. Use the arrows to change the order.
+- If none fits, nothing is sent. The message is still saved in the chat.
+- The same reply goes to a customer at most once in 10 minutes. This limit doesn't apply to replies that subscribe or unsubscribe.
+- Customers who opted out of everything only get replies that subscribe or unsubscribe them.
+- A reply doesn't move the lead to another step, unless it unsubscribes the customer and the process [ends the lead on STOP](/essentials/whatsapp-events#when-a-customer-sends-stop).
+- You can have up to 20 replies and 10 topics.
+
+### Sending pace
+
+Spreads your template messages out. A sudden burst can make WhatsApp restrict your number.
+
+![Sending pace](/images/whatsapp/settings-sending-pace.png)
+
+| Setting | Description |
+| :--- | :--- |
+| **Messages per hour** | Messages go out evenly spaced. For example, 300 an hour is one every 12 seconds. |
+| **New people per 24 hours** | How many different people can get a message in any 24 hours. |
+
+Messages over the limit wait for their turn. None are skipped.
+
+If you leave both empty, Uservox follows WhatsApp's own limits. It stays at 80% of your number's daily limit, slows down when your quality rating is yellow, and holds messages while it's red. A number with no daily limit isn't slowed down unless you set a limit here.
 
 ### Forward incoming webhooks
 
@@ -70,12 +128,34 @@ Open [**WhatsApp → Messages**](https://app.uservox.ai/whatsapp/messages) to se
 
 ![WhatsApp messages](/images/whatsapp/messages.png)
 
+Filter by date, direction, status, template name or the last digits of a number, then click **Apply**. **Export CSV** downloads the filtered messages, up to 50,000.
+
 | Column | Description |
 | :--- | :--- |
 | **Time** | When the message was sent or received. |
 | **Direction** | **Out** (sent by you) or **In** (received). |
 | **Number** | The customer's number, partly hidden. |
-| **Type** | `template` or `text`. |
+| **Type** | What kind of message it is, e.g. `template`, `text` or `button`. |
 | **Template** | The template used, for template messages. |
 | **Message** | The message text with its values filled in. |
-| **Status** | **submitted**, **sent**, **delivered**, **read** or **failed**, as reported by WhatsApp. |
+| **Status** | Where the message is. See below. |
+| **Lead** | Opens the lead, or its chat. |
+
+| Status | Meaning |
+| :--- | :--- |
+| **accepted** | WhatsApp took the message and is sending it. |
+| **sent / delivered / read** | The message left WhatsApp, reached the phone, or was opened. |
+| **failed** | WhatsApp couldn't deliver it. The reason is shown under the status. |
+| **blocked** | Uservox didn't send it. The reason is shown under the status. |
+| **received** | A message from the customer. |
+
+### Why a message is blocked
+
+| Reason | What it means |
+| :--- | :--- |
+| The customer opted out | They sent an opt-out word. They can send START to get messages again. |
+| This number isn't on WhatsApp | An earlier message couldn't be delivered. Messages go out again if the customer writes to you. |
+| WhatsApp limited marketing to this customer | WhatsApp refused a marketing message. Uservox holds marketing to this customer for 24 hours, unless they write to you. |
+| The customer reached the project's marketing limit | Your own limit in [Opt-out and marketing limits](#opt-out-and-marketing-limits). |
+| The template went to this customer recently | The step is set not to send the same template again so soon. |
+| The project has no credits left | Add credits under **Billing**. |

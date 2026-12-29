@@ -13,8 +13,26 @@ The WhatsApp agent chats with your customers on your connected WhatsApp number. 
 
 - **Webhook tools:** the agent can use its webhook-based tools during a chat, for example to check slots or book a test drive. Call controls, such as ending or transferring a call, don't apply.
 - **Earlier calls:** the agent can see transcripts of the lead's earlier calls.
+- **Documents:** the agent can read PDFs and documents the customer sends, if you turn it on in the [process settings](#process-settings).
+- **Images and voice notes:** these are saved in the chat. To have the agent understand them too, contact support@uservox.ai.
 
 The agent always replies in Latin script. For example, it writes Hindi as Hinglish.
+
+---
+
+## Process settings
+
+Open the process, click **Edit Process**, and find these on the **Overview** tab under **WhatsApp mode**.
+
+<img src="/images/whatsapp/process-whatsapp-settings.png" alt="WhatsApp settings on a process" width="560" style={{ display: "block", margin: "0 auto" }} />
+
+| Setting | Description |
+| :--- | :--- |
+| **WhatsApp mode** | **AI agent**: the agent answers customers. **Button flow**: no AI, each button leads to a step you choose. See [WhatsApp Events](/essentials/whatsapp-events). |
+| **Read documents customers send** | The agent gets the contents of PDFs and documents. The files go to a document-reading service, so turn it on only if your customers agree to that. |
+| **Stop answering when the lead closes** | The agent stops replying as soon as the lead reaches a final step. New messages are still saved. |
+| **Keep replying after the lead closes** | How long the agent keeps answering a closed lead: 1 to 168 hours. The default is 24. |
+| **Call customers who ask for a call** | If a customer asks for a call and none is planned, they get one call at the time they ask for, within calling hours. |
 
 ---
 
@@ -58,7 +76,7 @@ The agent doesn't switch to a template by itself. To restart a chat after the wi
 
 ## Message limits
 
-Call attempt settings don't count WhatsApp messages, so one limit can't cover both. You can have a separate cap on marketing templates sent to each number. Contact support@uservox.ai to set it up.
+Call attempt settings don't count WhatsApp messages, so one limit can't cover both. To limit how many marketing templates each customer gets, use [Opt-out and marketing limits](/whatsapp/settings-and-messages#opt-out-and-marketing-limits).
 
 ---
 

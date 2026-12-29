@@ -173,6 +173,8 @@
               "whatsapp/inbox",
               "whatsapp/team",
               "whatsapp/campaigns",
+              "whatsapp/analytics",
+              "whatsapp/calling",
               "whatsapp/settings-and-messages",
               "whatsapp/users-and-access",
               "whatsapp/whatsapp-agent"

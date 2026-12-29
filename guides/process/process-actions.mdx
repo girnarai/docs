@@ -91,14 +91,27 @@ Sends an approved WhatsApp template from the number connected under **WhatsApp �
 |---|---|
 | Template | The approved template to send. |
 | Language | Optional. Defaults to the template's own language. |
-| Variables | One value per `{{1}}`, `{{2}}`… in the template, e.g. `{{name}}`. The number of values must match the template. |
+| Values | One value per `{{1}}`, `{{2}}`… in the template, e.g. `{{name}}`. The number of values must match the template. |
+| Header, buttons, offer and cards | Shown only when the template needs them: the header's file, text or location, the end of a link, an offer code or one-time code, when an offer ends, and each carousel card's file and text. All are required. |
+| When the customer replies | An AI agent answers, or the reply is only recorded. **Process default** follows the process. |
 | Agent that answers replies | The agent that handles the conversation if the customer replies. |
-| Replies | **Agent** answers replies, or **Record only**. |
-| Block opted-out numbers | Who gets blocked after a STOP: marketing messages only; all WhatsApp messages; or all messages and calls, with the lead marked lost. |
+| Block opted-out numbers | What a STOP blocks: **Marketing messages only**, **All WhatsApp messages**, or **All messages and calls, lead is lost**. |
 | Disposition on STOP | With the last option above: what the lead is recorded as when it is lost on a STOP. |
 | Keep buttons working for 24 h | Button taps on this message keep routing the lead for 24 hours after it moves on. |
 
-If the message is not sent because of an opt-out or a sending limit, the lead gets `learnedData.whatsappSendSkipped` set to the reason (for example `opted_out`). Branch on that field to handle those leads. Button taps and replies are covered in [WhatsApp Events](/essentials/whatsapp-events).
+If the message is not sent, the lead gets `learnedData.whatsappSendSkipped` set to the reason. Branch on that field to handle those leads.
+
+| Reason | Meaning |
+|---|---|
+| `opted_out` | The customer opted out. |
+| `not_on_whatsapp` | The number isn't on WhatsApp. The lead takes the **Delivery failed** route. |
+| `recently_sent` | This template already went to the customer recently, and the step is set not to repeat it so soon. |
+| `marketing_cap` | The customer reached your marketing limit. |
+| `marketing_hold` | WhatsApp limited marketing to this customer for 24 hours. |
+| `daily_cap` | A daily limit set for the number or the step was reached. |
+| `credits_exhausted` | The project has no credits left. |
+
+Where the lead goes after a button tap, a STOP or a failed delivery is set on the **WhatsApp replies** tab. See [WhatsApp Events](/essentials/whatsapp-events).
 
 ### Send WhatsApp text
 

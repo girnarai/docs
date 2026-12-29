@@ -1,55 +1,112 @@
 ---
 title: 'WhatsApp Events'
-description: 'Handling interactive WhatsApp responses in your process'
+description: 'Choose what happens in your process when a customer taps a button, types a reply, sends STOP or never gets your WhatsApp message.'
 ---
 
 ## Overview
 
-WhatsApp Events allow your process to react to interactive responses from users, such as button clicks, list selections, or other out-of-process interactions. Unlike standard text replies, these events carry a specific payload (e.g., a button ID) that can be used to trigger precise transitions in your workflow.
+When a process sends a WhatsApp template, the customer can tap a button, type a reply, or send STOP. The message can also fail to arrive. You decide in the process what happens next.
 
-## How It Works
+It starts with the process's **WhatsApp mode**.
 
-1.  **Event Reception**: When a user interacts with a WhatsApp message (e.g., clicks a "Yes" button), a webhook is received by the system.
-2.  **Activity Creation**: The system creates a `whatsapp_event` activity for the lead.
-3.  **Data Update**: If the event payload contains data (JSON), it is automatically merged into the lead's `learnedData`.
-4.  **State Evaluation**: The process state machine evaluates the event against the lead's **current state**.
+---
 
-## Configuration
+## Choose a WhatsApp mode
 
-To handle a WhatsApp event, you must define **Disposition Transitions** on the node where the lead is currently located.
+Open your process, click **Edit Process**, and find **WhatsApp mode** on the **Overview** tab.
 
-### 1. Define Dispositions
+| | AI agent (default) | Button flow |
+| :--- | :--- | :--- |
+| **Button taps** | The AI reads the tap. The agent answers, or the lead moves on. | Each button moves the lead to the step you chose for it. |
+| **Typed replies** | The agent answers. | Saved in the chat. You can add [set replies](/whatsapp/settings-and-messages#replies-to-typed-messages). |
+| **Use it when** | You want a conversation. | You want a fixed path with no AI. |
 
-Ensure that the dispositions corresponding to your button IDs are defined in your process.
+The other settings below **WhatsApp mode** apply to the AI agent. See [How the WhatsApp agent works](/whatsapp/whatsapp-agent#process-settings).
 
-*   **Disposition Name**: Must match the `id` of the button payload.
-*   **Type**: Typically `Success` or `Neutral`.
+---
 
-### 2. Configure Node Transitions
+## Set up a button flow
 
-On the node where the WhatsApp message was sent (or the node where the lead is waiting):
+You need an approved template with **quick reply** buttons. See [Create a template](/whatsapp/create-template).
 
-1.  Open the **Node Editor**.
-2.  Go to the **Dispositions** or **Next Step** section.
-3.  Add a transition rule:
-    *   **Disposition**: Select the disposition matching your button ID (e.g., `Yes_Confirm`).
-    *   **Next Node**: Select the node to transition to when this button is clicked.
+1. Set **WhatsApp mode** to **Button flow**.
+2. Add a step that sends the template with [Send WhatsApp template](/guides/process/process-actions#send-whatsapp-template).
+3. Add a step after it where the lead waits for the reply, and make it the sending step's next step.
+4. Open the waiting step and go to **Where the lead goes next → WhatsApp replies**.
+5. Choose a step for each button, and one for **Delivery failed**. Then save the process.
 
-### Example Scenario
+![Choosing a step for each button](/images/whatsapp/process-button-routes.png)
 
-**Scenario**: You send a message asking "Are you interested?" with two buttons: "Yes" (ID: `YES`) and "No" (ID: `NO`).
+You can also draw the routes on the **Flow** tab while editing the process. On the **waiting** step's card, drag from the dot next to a button to the step it should lead to, then save the process. To remove a route, click its line and press **Delete**.
 
-1.  **Send Message Node**: This node sends the WhatsApp template.
-2.  **Wait State**: The lead remains in this node (or a subsequent wait node).
-3.  **Transitions**:
-    *   If `YES` is received -> Transition to "Schedule Call" node.
-    *   If `NO` is received -> Transition to "Mark Not Interested" node.
+![A button flow on the Flow tab](/images/whatsapp/process-button-flow.png)
 
-## Payload Handling
+<Warning>
+Leave **Always go to** empty on the waiting step. When it's set, the lead goes there and the button routes are ignored.
+</Warning>
 
-If your button payload is a JSON string, the system parses it and updates the lead's data.
+### Good to know
 
-**Example Payload:**
+- **Buttons are matched by their exact text.** If you switch to a template with different buttons, check the routes again. Switching to a [variant](/whatsapp/create-template#variants) from the template's preview does this for you.
+- **Only quick reply buttons can lead to a step.** Website and phone buttons open a link or start a call, and don't move the lead.
+- **A button with no step chosen does nothing.** The lead stays where it is.
+- **Taps on old messages don't move the lead** once it has moved on. If the button leads to a step that only sends a WhatsApp message, the customer still gets that message. To keep a message's buttons working fully, like a menu, turn on **Keep buttons working for 24 h after the lead moves on** in the sending step.
+
+---
+
+## When a message isn't delivered
+
+Choose a step for **Delivery failed** to handle messages WhatsApp couldn't deliver, for example by calling the customer instead. This works in both modes. If no step is chosen, the lead stays where it is.
+
+Once WhatsApp reports that a number **isn't on WhatsApp**, later messages to that lead are skipped and take the **Delivery failed** route straight away. If the customer writes to you on WhatsApp, messages go out again.
+
+A message skipped for another reason, such as an opt-out, doesn't take this route. The reason is saved on the lead, and you can branch on it. See [Send WhatsApp template](/guides/process/process-actions#send-whatsapp-template).
+
+---
+
+## When a customer sends STOP
+
+By default, STOP stops marketing messages and the lead stays in the process. You can make it stop more with **Block opted-out numbers** in the sending step:
+
+| Setting | What STOP does |
+| :--- | :--- |
+| **Marketing messages only** | Stops marketing templates. |
+| **All WhatsApp messages** | Stops every template. |
+| **All messages and calls, lead is lost** | Stops every template and all calls. The lead moves to the step you choose for **Customer sends STOP**, or to `lost` if you don't choose one. |
+
+The strongest setting on any step applies to the whole process. A button with a stop word as its text, such as "Stop", works the same way. To change the words and the confirmation texts, see [Opt-out and marketing limits](/whatsapp/settings-and-messages#opt-out-and-marketing-limits).
+
+---
+
+## Buttons in AI agent mode
+
+In **AI agent** mode, the AI decides what each tap means:
+
+| Outcome | What happens |
+| :--- | :--- |
+| **Success** or **Neutral** | The agent replies and the chat continues. |
+| **Failure** | The lead moves to the step chosen for that button. |
+
+If no agent answers replies on that step, every tap follows its button's route instead.
+
+To decide the outcome yourself, open the sending step, go to **WhatsApp replies** and change **Auto** next to the button.
+
+When the chat ends, the lead moves by the chat's result. Set where it goes on the **Chat outcomes** tab.
+
+---
+
+## See what happened
+
+- The chat shows each tap as the customer's message.
+- [**WhatsApp → Analytics**](/whatsapp/analytics#what-the-buttons-did) shows how many taps moved a lead on, and which buttons have no route.
+- [**WhatsApp → Templates**](/whatsapp/create-template#see-how-a-template-performs) shows taps per button.
+
+---
+
+## Buttons that carry data
+
+If you send WhatsApp messages from another system and its buttons carry a JSON payload, Uservox reads the `id` as the button's name and saves the other fields on the lead's `learnedData`:
+
 ```json
 {
   "id": "SCHEDULE_NEXT_WEEK",
@@ -58,10 +115,4 @@ If your button payload is a JSON string, the system parses it and updates the le
 }
 ```
 
-*   **Disposition**: `SCHEDULE_NEXT_WEEK`
-*   **Learned Data**: `preferred_day` and `time_slot` will be added to the lead's `learnedData`, making them available for future nodes or API calls.
-
-## Technical Details
-
-*   **Activity Type**: `whatsapp_event`
-*   **Evaluation Logic**: The system looks for a transition matching the `disposition` (payload ID) on the `currentState` node.
+Here the lead follows the route for `SCHEDULE_NEXT_WEEK`, and later steps can use `preferred_day` and `time_slot`. Templates created in Uservox don't need this.
